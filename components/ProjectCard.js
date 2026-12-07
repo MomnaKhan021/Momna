@@ -33,10 +33,10 @@ export default function ProjectCard({ project }) {
                 View Project ↗
               </a>
             ) : (
-              <span className="font-normal text-mute/70">Live link coming soon</span>
+              <span className="font-normal text-mute">Live link coming soon</span>
             )}
             {project.caseStudy && (
-              <Link href={`/case-studies/${project.slug}/`} className="transition hover:text-accent">
+              <Link href={`/case-studies/${project.slug}/`} aria-label={`Read the ${project.name} case study`} className="transition hover:text-accent">
                 Case study →
               </Link>
             )}

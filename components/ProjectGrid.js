@@ -1,12 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { filters } from "@/data/projects";
 import ProjectCard from "./ProjectCard";
 
 export default function ProjectGrid({ projects }) {
   const [active, setActive] = useState("all");
+  const reduce = useReducedMotion();
 
   const counts = useMemo(
     () => Object.fromEntries(filters.map((f) => [f.id, projects.filter(f.match).length])),
@@ -56,7 +57,7 @@ export default function ProjectGrid({ projects }) {
                 initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.97 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: reduce ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
               >
                 <ProjectCard project={p} />
               </motion.div>

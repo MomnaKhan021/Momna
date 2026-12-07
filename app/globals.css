@@ -130,7 +130,7 @@ body {
   border-color: var(--color-accent);
 }
 .field::placeholder {
-  color: #6f6d78;
+  color: #8f8d99;
 }
 
 .skip-link {

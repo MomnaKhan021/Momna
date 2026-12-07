@@ -36,7 +36,7 @@ export default function Skills() {
               {credentials.map((c) => (
                 <li key={c.title} className="text-sm">
                   <a href={c.url} target="_blank" rel="noopener noreferrer" className="font-semibold transition hover:text-accent">
-                    {c.title} ↗
+                    {c.title} ↗<span className="sr-only"> (opens in a new tab)</span>
                   </a>
                   <span className="text-mute">
                     {" "}

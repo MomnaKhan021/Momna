@@ -134,7 +134,7 @@ export default function Booking() {
     <div id="book" className="glass rounded-3xl p-5 sm:p-8">
       <p className="eyebrow">Free consultation · {A.slotMinutes} minutes</p>
       <h3 className="font-display mt-3 text-2xl sm:text-3xl">{site.booking.label}</h3>
-      <p className="mt-2 text-sm text-mute">Choose a day and time. Times are shown in your local time zone.</p>
+      <p className="mt-2 text-sm text-mute" id="book-help">Choose a day and time. Times are shown in your local time zone.</p>
 
       {!now ? (
         <p className="mt-8 text-sm text-mute">Loading availability…</p>
@@ -177,6 +177,7 @@ export default function Booking() {
                     type="button"
                     disabled={!groups[key]}
                     aria-pressed={key === dayKey}
+                    aria-label={groups[key] ? `${longFmt.format(groups[key][0])}, times available` : `${key}, unavailable`}
                     onClick={() => {
                       setDayKey(key);
                       setSlot(null);
@@ -205,6 +206,7 @@ export default function Booking() {
                     key={ms}
                     type="button"
                     aria-pressed={slot === ms}
+                    aria-label={`${timeFmt.format(ms)} on ${longFmt.format(ms)}`}
                     onClick={() => {
                       setSlot(ms);
                       setStatus("idle");

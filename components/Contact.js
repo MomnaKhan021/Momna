@@ -75,7 +75,7 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   className="text-accent"
                 >
-                  WhatsApp ↗
+                  WhatsApp ↗<span className="sr-only"> (opens in a new tab)</span>
                 </a>
               </p>
             </div>
@@ -87,17 +87,17 @@ export default function Contact() {
           <ul className="flex flex-wrap gap-2" aria-label="Social profiles">
             <li>
               <a className="chip" href={site.socials.linkedin} target="_blank" rel="noopener noreferrer me">
-                LinkedIn ↗
+                LinkedIn ↗<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
             <li>
               <a className="chip" href={site.socials.upwork} target="_blank" rel="noopener noreferrer me">
-                Upwork ↗
+                Upwork ↗<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
             <li>
               <a className="chip" href={site.socials.github} target="_blank" rel="noopener noreferrer me">
-                GitHub ↗
+                GitHub ↗<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
           </ul>
