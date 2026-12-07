@@ -23,6 +23,7 @@ export default function JsonLd() {
         worksFor: { "@type": "Organization", name: site.company },
         image: `${site.url}/og.png`,
         email: `mailto:${site.emails[0]}`,
+        ...(site.phone ? { telephone: site.phone } : {}),
         sameAs: Object.values(site.socials),
         knowsAbout: [
           "Shopify",

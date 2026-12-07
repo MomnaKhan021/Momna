@@ -49,7 +49,7 @@ export default function Contact() {
       </div>
 
       <Reveal className="mt-8">
-        <div className="grid gap-6 rounded-2xl border border-line p-6 md:grid-cols-[1fr_1fr_auto] md:items-center md:p-8">
+        <div className="grid gap-6 rounded-2xl border border-line p-6 md:grid-cols-[1fr_1fr_1fr_auto] md:items-center md:p-8">
           <div>
             <p className="eyebrow">Email</p>
             <ul className="mt-3 space-y-1">
@@ -62,6 +62,24 @@ export default function Contact() {
               ))}
             </ul>
           </div>
+          {site.phone && (
+            <div>
+              <p className="eyebrow">Phone / WhatsApp</p>
+              <p className="mt-3 space-x-4">
+                <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`} className="transition hover:text-accent">
+                  {site.phone}
+                </a>
+                <a
+                  href={`https://wa.me/${site.phone.replace(/\D/g, "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-accent"
+                >
+                  WhatsApp ↗
+                </a>
+              </p>
+            </div>
+          )}
           <div>
             <p className="eyebrow">Hire me</p>
             <p className="mt-3 text-mute">Available for freelance projects and remote opportunities.</p>

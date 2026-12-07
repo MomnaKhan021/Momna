@@ -14,6 +14,8 @@ export const site = {
   heroText:
     "From eCommerce stores to custom software solutions, I help businesses build scalable, high-performing digital products.",
   emails: ["momnakhan021@gmail.com", "connectwithmomna@gmail.com"],
+  // Add your number in international format, e.g. "+92 300 1234567". It then shows in Contact + structured data.
+  phone: "",
   socials: {
     linkedin: "https://www.linkedin.com/in/momnawaryamkhan/",
     upwork: "https://www.upwork.com/freelancers/momnawaryamkhan?viewMode=1",
