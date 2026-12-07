@@ -50,12 +50,11 @@ export const site = {
     { value: "10+", label: "Custom builds" },
   ],
   nav: [
-    { href: "/#about", label: "About" },
-    { href: "/#audit", label: "Free Audit" },
-    { href: "/#services", label: "Services" },
     { href: "/#work", label: "Work" },
-    { href: "/#case-studies", label: "Case Studies" },
-    { href: "/#faq", label: "FAQ" },
+    { href: "/#journey", label: "Experience" },
+    { href: "/#services", label: "Capabilities" },
+    { href: "/#engineering", label: "Engineering" },
+    { href: "/#audit", label: "Free Audit" },
     { href: "/#contact", label: "Contact" },
   ],
 };

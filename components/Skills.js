@@ -7,7 +7,7 @@ export default function Skills() {
     <section id="skills" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-40" aria-labelledby="skills-title">
       <SectionHeading
         id="skills-title"
-        eyebrow="Technical skills"
+        eyebrow="06 · Toolkit"
         title="The toolkit behind the work."
       />
 

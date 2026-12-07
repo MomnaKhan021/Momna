@@ -8,7 +8,7 @@ export default function Journey() {
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-36">
         <SectionHeading
           id="journey-title"
-          eyebrow="Experience & expertise"
+          eyebrow="03 · Experience"
           title="From HTML and CSS to technical leadership."
           text="A path built one skill at a time, each step widening what I can deliver for a client."
         />

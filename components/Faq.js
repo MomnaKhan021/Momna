@@ -11,7 +11,7 @@ const faqs = [
 export default function Faq() {
   return (
     <section id="faq" className="mx-auto max-w-4xl px-4 py-20 sm:px-6 md:py-32" aria-labelledby="faq-title">
-      <SectionHeading id="faq-title" eyebrow="FAQ" title="Questions, answered." />
+      <SectionHeading id="faq-title" eyebrow="10 · FAQ" title="Questions, answered." />
       <div className="mt-10 divide-y divide-line border-y border-line">
         {faqs.map((f) => (
           <details key={f.q} className="group py-5">

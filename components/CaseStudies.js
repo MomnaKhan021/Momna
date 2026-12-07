@@ -9,7 +9,7 @@ export default function CaseStudies() {
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-36">
         <SectionHeading
           id="cs-title"
-          eyebrow="Case studies"
+          eyebrow="02 · Case studies"
           title="A closer look at the work behind the screens."
           text="Specific features and implementations I built on selected projects."
         />

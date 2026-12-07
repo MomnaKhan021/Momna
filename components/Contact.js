@@ -9,7 +9,7 @@ export default function Contact() {
   return (
     <section id="contact" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-40" aria-labelledby="contact-title">
       <Reveal className="max-w-4xl">
-        <p className="eyebrow">Contact</p>
+        <p className="eyebrow">11 · Contact</p>
         <h2 id="contact-title" className="font-display mt-4 text-4xl leading-[1.06] sm:text-5xl md:text-7xl">
           Let&apos;s build something <em className="text-accent not-italic">worth launching</em>.
         </h2>
@@ -43,6 +43,14 @@ export default function Contact() {
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link href="/#book" className="btn btn-primary">Book a consultation</Link>
               <Link href="/#audit" className="btn btn-ghost">Free audit</Link>
+            </div>
+            <div className="flex flex-col gap-3 border-t border-line pt-6 sm:flex-row">
+              <a className="chip" href={`mailto:${site.emails[0]}?subject=${encodeURIComponent("Project enquiry")}&body=${encodeURIComponent("Hi Momna,\n\nI'd like to discuss a project.\n\nWebsite / store:\nPlatform:\nWhat I need:\nTimeline:\n")}`}>
+                Email a project enquiry
+              </a>
+              <a className="chip" href={`mailto:${site.emails[0]}?subject=${encodeURIComponent("Role opportunity")}&body=${encodeURIComponent("Hi Momna,\n\nI'd like to talk about a role.\n\nCompany:\nRole:\nRemote / location:\n")}`}>
+                Email about a role
+              </a>
             </div>
           </div>
         </Reveal>

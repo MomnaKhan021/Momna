@@ -15,7 +15,11 @@ export default function Hero() {
       <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/70 to-transparent md:via-ink/40" />
 
       <div className="mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-center px-4 pb-16 pt-28 sm:px-6">
-        <p className="eyebrow">
+        <p className="glass inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-xs text-bone/90 sm:text-sm">
+          <span aria-hidden className="h-2 w-2 rounded-full bg-accent" />
+          Open to freelance projects &amp; remote roles
+        </p>
+        <p className="eyebrow mt-5">
           {site.role} at {site.company}
         </p>
 
@@ -37,7 +41,13 @@ export default function Hero() {
           </Link>
         </div>
 
-        <ul className="mt-12 flex flex-wrap gap-2" aria-label="Specialities">
+        <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-mute">
+          <a className="transition hover:text-accent" href={`mailto:${site.emails[0]}`}>{site.emails[0]}</a>
+          <a className="transition hover:text-accent" href={site.socials.linkedin} target="_blank" rel="noopener noreferrer me">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>
+          <a className="transition hover:text-accent" href={site.socials.upwork} target="_blank" rel="noopener noreferrer me">Upwork<span className="sr-only"> (opens in a new tab)</span></a>
+        </p>
+
+        <ul className="mt-8 flex flex-wrap gap-2" aria-label="Specialities">
           {["Shopify & Shopify Plus", "WordPress", "Next.js & React", "SEO & CRO"].map((t) => (
             <li key={t} className="glass rounded-full px-4 py-1.5 text-xs text-bone/90 sm:text-sm">
               {t}

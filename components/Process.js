@@ -12,7 +12,7 @@ export default function Process() {
   return (
     <section id="process" className="border-y border-line bg-panel/40" aria-labelledby="process-title">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-32">
-        <SectionHeading id="process-title" eyebrow="How I work" title="A simple process, from first call to launch." />
+        <SectionHeading id="process-title" eyebrow="08 · How I work" title="A simple process, from first call to launch." />
         <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((s, i) => (
             <li key={s.t}>
