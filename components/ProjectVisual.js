@@ -1,4 +1,4 @@
-import { asset } from "@/data/site";
+import { MediaFrame } from "./MediaFrame";
 
 /**
  * Real screenshot when `image` is provided; otherwise a clean typographic placeholder.
@@ -6,17 +6,7 @@ import { asset } from "@/data/site";
  */
 export default function ProjectVisual({ name, platform, image = "", large = false }) {
   if (image) {
-    return (
-      <img
-        src={asset(image)}
-        alt={`${name} website screenshot`}
-        width={1280}
-        height={800}
-        loading="lazy"
-        decoding="async"
-        className="aspect-[16/10] w-full rounded-2xl border border-line object-cover object-top"
-      />
-    );
+    return <MediaFrame src={image} alt={`${name} website screenshot`} width={1280} height={800} />;
   }
 
   const initials = name

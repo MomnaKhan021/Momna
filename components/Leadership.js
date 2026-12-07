@@ -1,11 +1,12 @@
 import { leadership } from "@/data/experience";
-import { site, asset } from "@/data/site";
+import { site } from "@/data/site";
+import { MediaFrame } from "./MediaFrame";
 import Reveal from "./Reveal";
 
 export default function Leadership() {
   return (
     <section id="leadership" className="border-y border-line bg-panel/40" aria-labelledby="lead-title">
-      <div className="mx-auto grid max-w-7xl gap-14 px-6 py-28 md:grid-cols-[0.8fr_1.2fr] md:py-36 lg:gap-20">
+      <div className="mx-auto grid max-w-7xl gap-14 px-4 py-20 sm:px-6 md:grid-cols-[0.8fr_1.2fr] md:py-36 lg:gap-20">
         <Reveal>
           <p className="eyebrow">Experience & leadership</p>
           <h2 id="lead-title" className="font-display mt-4 text-4xl leading-[1.08] md:text-6xl">
@@ -16,14 +17,13 @@ export default function Leadership() {
             I combine hands-on development with project and team management, so projects move from requirements to
             delivery with clear ownership and quality at every step.
           </p>
-          <img
-            src={asset("/images/momna-desk.webp")}
+          <MediaFrame
+            src="/images/momna-desk.webp"
             alt="Momna Waryam Khan at her desk"
             width={900}
             height={1196}
-            loading="lazy"
-            decoding="async"
-            className="mt-10 hidden aspect-[4/3] w-full rounded-2xl border border-line object-cover object-[50%_35%] md:block"
+            maxHeight="40rem"
+            className="mx-auto mt-10 max-w-sm"
           />
         </Reveal>
 

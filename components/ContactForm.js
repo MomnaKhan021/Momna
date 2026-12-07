@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { site } from "@/data/site";
+import { submitForm } from "@/lib/submit";
 
 const topics = [
   "Website development",
@@ -21,29 +21,13 @@ export default function ContactForm() {
     const data = Object.fromEntries(new FormData(form).entries());
     if (data.company) return; // honeypot
 
-    const subject = `${data.topic}: enquiry from ${data.name}`;
-    const body = `${data.message}\n\n${data.name}\n${data.email}`;
-
-    if (site.formEndpoint) {
-      setStatus("sending");
-      try {
-        const res = await fetch(site.formEndpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ name: data.name, email: data.email, topic: data.topic, message: data.message, _subject: subject }),
-        });
-        if (!res.ok) throw new Error("bad response");
-        setStatus("sent");
-        form.reset();
-      } catch {
-        setStatus("error");
-      }
-      return;
-    }
-
-    // No endpoint configured: open the visitor's email app with the message pre-filled.
-    window.location.href = `mailto:${site.emails[0]}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setStatus("sent");
+    setStatus("sending");
+    const result = await submitForm({
+      subject: `${data.topic}: enquiry from ${data.name}`,
+      fields: { name: data.name, email: data.email, topic: data.topic, message: data.message },
+    });
+    setStatus(result);
+    if (result === "sent") form.reset();
   }
 
   return (
@@ -83,19 +67,8 @@ export default function ContactForm() {
       </button>
 
       <p id="form-status" role="status" aria-live="polite" className="min-h-6 text-sm text-mute">
-        {status === "sent" &&
-          (site.formEndpoint
-            ? "Thank you, your message has been sent. I'll get back to you soon."
-            : "Your email app should open with the message ready to send.")}
-        {status === "error" && (
-          <>
-            Something went wrong. Please email{" "}
-            <a className="text-accent underline" href={`mailto:${site.emails[0]}`}>
-              {site.emails[0]}
-            </a>{" "}
-            directly.
-          </>
-        )}
+        {status === "sent" && "Thank you, your message has been sent. I'll get back to you soon."}
+        {status === "mailto" && "Your email app should open with the message ready to send."}
       </p>
     </form>
   );

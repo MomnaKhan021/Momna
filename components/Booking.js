@@ -11,7 +11,7 @@ export default function Booking() {
   )}`;
 
   return (
-    <div id="book" className="card p-6 md:p-8">
+    <div id="book" className="glass rounded-3xl p-5 sm:p-8">
       <p className="eyebrow">Free consultation</p>
       <h3 className="font-display mt-3 text-3xl">{site.booking.label}</h3>
       <p className="mt-3 text-mute">

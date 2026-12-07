@@ -1,16 +1,16 @@
+import Link from "next/link";
 import { site } from "@/data/site";
 import Reveal from "./Reveal";
 import ContactForm from "./ContactForm";
-import Booking from "./Booking";
 
 const topics = ["Website development", "Shopify projects", "Custom software", "Business automation", "Technical consultation"];
 
 export default function Contact() {
   return (
-    <section id="contact" className="mx-auto max-w-7xl px-6 py-28 md:py-40" aria-labelledby="contact-title">
+    <section id="contact" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-40" aria-labelledby="contact-title">
       <Reveal className="max-w-4xl">
         <p className="eyebrow">Contact</p>
-        <h2 id="contact-title" className="font-display mt-4 text-5xl leading-[1.04] md:text-7xl">
+        <h2 id="contact-title" className="font-display mt-4 text-4xl leading-[1.06] sm:text-5xl md:text-7xl">
           Let&apos;s build something <em className="text-accent not-italic">worth launching</em>.
         </h2>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mute">
@@ -25,16 +25,24 @@ export default function Contact() {
         </ul>
       </Reveal>
 
-      <div className="mt-16 grid gap-8 lg:grid-cols-2">
+      <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <Reveal>
-          <Booking />
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <div className="card p-6 md:p-8">
-            <h3 className="font-display text-3xl">Send a message</h3>
+          <div className="glass rounded-3xl p-5 sm:p-8">
+            <h3 className="font-display text-2xl sm:text-3xl">Send a message</h3>
             <div className="mt-6">
               <ContactForm />
+            </div>
+          </div>
+        </Reveal>
+        <Reveal delay={0.1}>
+          <div className="glass flex h-full flex-col justify-between gap-6 rounded-3xl p-5 sm:p-8">
+            <div>
+              <h3 className="font-display text-2xl sm:text-3xl">Prefer a call?</h3>
+              <p className="mt-3 text-mute">Pick a time on my calendar or request a free website audit.</p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Link href="/#book" className="btn btn-primary">Book a consultation</Link>
+              <Link href="/#audit" className="btn btn-ghost">Free audit</Link>
             </div>
           </div>
         </Reveal>

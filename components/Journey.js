@@ -5,7 +5,7 @@ import Reveal from "./Reveal";
 export default function Journey() {
   return (
     <section id="journey" className="border-y border-line bg-panel/40" aria-labelledby="journey-title">
-      <div className="mx-auto max-w-7xl px-6 py-28 md:py-36">
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-36">
         <SectionHeading
           id="journey-title"
           eyebrow="Experience & expertise"

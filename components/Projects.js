@@ -4,7 +4,7 @@ import ProjectGrid from "./ProjectGrid";
 
 export default function Projects() {
   return (
-    <section id="work" className="mx-auto max-w-7xl px-6 pb-28 md:pb-40" aria-labelledby="work-title">
+    <section id="work" className="mx-auto max-w-7xl px-4 pb-20 sm:px-6 md:pb-40" aria-labelledby="work-title">
       <SectionHeading
         id="work-title"
         eyebrow="Selected projects"

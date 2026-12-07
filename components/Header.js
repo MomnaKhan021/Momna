@@ -24,10 +24,10 @@ export default function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled || open ? "border-b border-line bg-ink/80 backdrop-blur-xl" : "border-b border-transparent"
+        scrolled || open ? "border-b border-line bg-ink/70 backdrop-blur-2xl" : "border-b border-transparent"
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
         <Link href="/" className="font-display text-xl tracking-tight" aria-label={`${site.name}, home`}>
           Momna<span className="text-accent">.</span>
         </Link>
@@ -38,8 +38,11 @@ export default function Header() {
               {n.label}
             </Link>
           ))}
-          <Link href="/#contact" className="btn btn-primary !px-5 !py-2 text-sm">
-            Book an audit
+          <Link href="/#book" className="btn btn-ghost !px-5 !py-2 text-sm">
+            Book a call
+          </Link>
+          <Link href="/#audit" className="btn btn-primary !px-5 !py-2 text-sm">
+            Free audit
           </Link>
         </nav>
 
@@ -74,8 +77,8 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <Link href="/#contact" onClick={() => setOpen(false)} className="btn btn-primary mt-6 w-full">
-            Book an audit
+          <Link href="/#audit" onClick={() => setOpen(false)} className="btn btn-primary mt-6 w-full">
+            Get a free audit
           </Link>
         </nav>
       )}

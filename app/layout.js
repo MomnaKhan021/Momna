@@ -4,6 +4,7 @@ import { site } from "@/data/site";
 import JsonLd from "@/components/JsonLd";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MobileCta from "@/components/MobileCta";
 
 const display = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap" });
 const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
@@ -59,13 +60,14 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
-      <body className="grain">
+      <body className="grain pb-20 md:pb-0">
         <a href="#main" className="skip-link">
           Skip to content
         </a>
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <MobileCta />
         <JsonLd />
       </body>
     </html>

@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 
 export default function Services() {
   return (
-    <section id="services" className="mx-auto max-w-7xl px-6 py-28 md:py-40" aria-labelledby="services-title">
+    <section id="services" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-40" aria-labelledby="services-title">
       <SectionHeading
         id="services-title"
         eyebrow="Services"

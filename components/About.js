@@ -1,25 +1,22 @@
 import { site, asset } from "@/data/site";
 import Reveal from "./Reveal";
 import TiltCard from "./TiltCard";
+import { MediaFrame } from "./MediaFrame";
 
 export default function About() {
   return (
-    <section id="about" className="mx-auto max-w-7xl px-6 py-28 md:py-40" aria-labelledby="about-title">
+    <section id="about" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-40" aria-labelledby="about-title">
       <div className="grid items-center gap-14 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
         <Reveal>
-          <TiltCard className="relative mx-auto max-w-md">
-            <div className="overflow-hidden rounded-[1.75rem] border border-line">
-              <img
-                src={asset("/images/momna-workspace.webp")}
-                alt="Momna Waryam Khan working on her laptop in the office"
-                width={900}
-                height={1196}
-                loading="lazy"
-                decoding="async"
-                className="aspect-[3/4] w-full object-cover"
-              />
-            </div>
-            <div className="absolute -bottom-5 -right-3 flex items-center gap-3 rounded-2xl border border-line bg-panel/95 p-3 pr-5 backdrop-blur md:-right-8">
+          <TiltCard className="relative mx-auto w-full max-w-sm sm:max-w-md">
+            <MediaFrame
+              src="/images/momna-workspace.webp"
+              alt="Momna Waryam Khan working on her laptop in the office"
+              width={900}
+              height={1196}
+              maxHeight="42rem"
+            />
+            <div className="absolute -bottom-5 right-2 flex items-center gap-3 rounded-2xl border border-line bg-panel/95 p-3 pr-5 backdrop-blur md:-right-8">
               <img
                 src={asset("/images/momna-portrait.webp")}
                 alt=""
@@ -62,16 +59,6 @@ export default function About() {
             </div>
           </Reveal>
 
-          <Reveal delay={0.2}>
-            <dl className="mt-10 grid grid-cols-3 gap-4">
-              {site.stats.map((s) => (
-                <div key={s.label} className="card flex flex-col-reverse p-5">
-                  <dt className="mt-1 text-xs text-mute md:text-sm">{s.label}</dt>
-                  <dd className="font-display text-3xl text-accent md:text-4xl">{s.value}</dd>
-                </div>
-              ))}
-            </dl>
-          </Reveal>
         </div>
       </div>
     </section>

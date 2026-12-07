@@ -24,7 +24,12 @@ export const site = {
     url: process.env.NEXT_PUBLIC_BOOKING_URL || "",
     label: "Book a website audit consultation",
   },
-  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || "",
+  // Forms post here. Default is FormSubmit (no account needed; the first submission sends you a one-time
+// activation email). Replace via NEXT_PUBLIC_FORM_ENDPOINT to use Formspree / Web3Forms / your own API.
+  formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || "https://formsubmit.co/ajax/momnakhan021@gmail.com",
+  // Intro video: drop a file in /public/videos and set src, e.g. "/videos/intro.mp4".
+  // width/height = the video's real size, so it is never cropped.
+  video: { src: "", poster: "", title: "Introduction from Momna Waryam Khan", width: 1920, height: 1080 },
   stats: [
     { value: "200+", label: "Shopify stores" },
     { value: "50+", label: "WordPress websites" },
@@ -32,10 +37,11 @@ export const site = {
   ],
   nav: [
     { href: "/#about", label: "About" },
+    { href: "/#audit", label: "Free Audit" },
     { href: "/#services", label: "Services" },
     { href: "/#work", label: "Work" },
     { href: "/#case-studies", label: "Case Studies" },
-    { href: "/#skills", label: "Skills" },
+    { href: "/#faq", label: "FAQ" },
     { href: "/#contact", label: "Contact" },
   ],
 };
