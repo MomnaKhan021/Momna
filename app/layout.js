@@ -1,0 +1,73 @@
+import { Fraunces, Manrope } from "next/font/google";
+import "./globals.css";
+import { site } from "@/data/site";
+import JsonLd from "@/components/JsonLd";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+
+const display = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap" });
+const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+
+const title = `${site.name} | Shopify, WordPress & Next.js Developer · Technical Lead`;
+
+export const metadata = {
+  metadataBase: new URL(site.url + "/"),
+  title: { default: title, template: `%s | ${site.name}` },
+  description: site.description,
+  applicationName: `${site.name} Portfolio`,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  keywords: [
+    "Shopify developer",
+    "Shopify Plus developer",
+    "Shopify Liquid",
+    "WordPress developer",
+    "Next.js developer",
+    "eCommerce development",
+    "custom software development",
+    "technical SEO",
+    "conversion rate optimization",
+    "A/B testing",
+    "Technical Lead",
+    "freelance developer",
+  ],
+  alternates: { canonical: site.url + "/" },
+  openGraph: {
+    type: "website",
+    url: site.url,
+    siteName: `${site.name} Portfolio`,
+    title,
+    description: site.description,
+    images: [{ url: `${site.url}/og.png`, width: 1200, height: 630, alt: `${site.name}, ${site.role}` }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: site.description,
+    images: [`${site.url}/og.png`],
+  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
+};
+
+export const viewport = {
+  themeColor: "#0a0a0d",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+      <body className="grain">
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <JsonLd />
+      </body>
+    </html>
+  );
+}
