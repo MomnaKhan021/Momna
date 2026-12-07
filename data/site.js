@@ -25,6 +25,18 @@ export const site = {
   booking: {
     url: process.env.NEXT_PUBLIC_BOOKING_URL || "",
     label: "Book a website audit consultation",
+    // Built-in booking calendar (used when no booking URL is set). Times are in `timezone`; visitors see
+    // them converted to their own. ASSUMED defaults: edit freely. Days: 0=Sun ... 6=Sat.
+    availability: {
+      timezone: "Asia/Karachi",
+      utcOffsetHours: 5,
+      days: [1, 2, 3, 4, 5],
+      start: "11:00",
+      end: "17:00",
+      slotMinutes: 30,
+      daysAhead: 28,
+      minNoticeHours: 24,
+    },
   },
   // Forms post here. Default is FormSubmit (no account needed; the first submission sends you a one-time
 // activation email). Replace via NEXT_PUBLIC_FORM_ENDPOINT to use Formspree / Web3Forms / your own API.
