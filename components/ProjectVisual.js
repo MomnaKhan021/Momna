@@ -35,7 +35,7 @@ export default function ProjectVisual({ name, platform, image = "", large = fals
         className={`font-display absolute right-4 top-1/2 -translate-y-1/2 select-none leading-none text-transparent ${
           large ? "text-[14rem] md:text-[20rem]" : "text-[8rem]"
         }`}
-        style={{ WebkitTextStroke: "1px rgba(15,21,48,0.14)" }}
+        style={{ WebkitTextStroke: "1px rgba(212,175,55,0.3)" }}
       >
         {initials}
       </span>

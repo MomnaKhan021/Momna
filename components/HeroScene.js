@@ -43,8 +43,8 @@ export default function HeroScene() {
       const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
       camera.position.set(0, 0, 8);
 
-      const ACCENT = 0x2b3a8f;
-      const IRIS = 0xe0607e;
+      const ACCENT = 0xd4af37;
+      const IRIS = 0xf5d97a;
 
       const group = new THREE.Group();
       scene.add(group);
@@ -52,18 +52,18 @@ export default function HeroScene() {
       // Core: metallic torus knot
       const knotGeo = new THREE.TorusKnotGeometry(0.95, 0.3, 220, 28, 2, 3);
       const knotMat = new THREE.MeshStandardMaterial({
-        color: 0x1a2466,
-        metalness: 0.55,
-        roughness: 0.2,
-        emissive: IRIS,
-        emissiveIntensity: 0.06,
+        color: 0xd4af37,
+        metalness: 0.9,
+        roughness: 0.28,
+        emissive: 0x7a5a10,
+        emissiveIntensity: 0.25,
       });
       const knot = new THREE.Mesh(knotGeo, knotMat);
       group.add(knot);
 
       // Wireframe shell
       const shellGeo = new THREE.IcosahedronGeometry(2.1, 2);
-      const shellMat = new THREE.MeshBasicMaterial({ color: IRIS, wireframe: true, transparent: true, opacity: 0.35 });
+      const shellMat = new THREE.MeshBasicMaterial({ color: IRIS, wireframe: true, transparent: true, opacity: 0.28 });
       const shell = new THREE.Mesh(shellGeo, shellMat);
       group.add(shell);
 
@@ -100,13 +100,13 @@ export default function HeroScene() {
       }
       const pGeo = new THREE.BufferGeometry();
       pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      const pMat = new THREE.PointsMaterial({ color: 0x2b3a8f, size: 0.03, transparent: true, opacity: 0.5, sizeAttenuation: true });
+      const pMat = new THREE.PointsMaterial({ color: 0xf5d97a, size: 0.035, transparent: true, opacity: 0.8, sizeAttenuation: true });
       const points = new THREE.Points(pGeo, pMat);
       scene.add(points);
 
       // Lights
-      scene.add(new THREE.AmbientLight(0xffffff, 0.9));
-      const key = new THREE.DirectionalLight(0xffffff, 2.8);
+      scene.add(new THREE.AmbientLight(0xffe9b0, 0.5));
+      const key = new THREE.DirectionalLight(0xfff1c9, 3.2);
       key.position.set(4, 5, 6);
       scene.add(key);
       const rim = new THREE.PointLight(IRIS, 40, 20);

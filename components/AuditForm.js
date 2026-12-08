@@ -69,7 +69,7 @@ export default function AuditForm() {
           {focusAreas.map((f) => (
             <label key={f} className="cursor-pointer">
               <input type="checkbox" name="focus" value={f} className="peer sr-only" />
-              <span className="chip peer-checked:border-accent peer-checked:bg-accent peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
+              <span className="chip peer-checked:border-accent peer-checked:bg-accent peer-checked:text-onaccent peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-accent">
                 {f}
               </span>
             </label>

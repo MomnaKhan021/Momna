@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { site } from "@/data/site";
 import HeroSceneLoader from "./HeroSceneLoader";
+import Sparkles from "./Sparkles";
 
 export default function Hero() {
   return (
     <section id="top" className="relative isolate overflow-hidden" aria-labelledby="hero-title">
       {/* CSS fallback orb (visible until / unless WebGL renders) */}
       <div aria-hidden className="absolute right-[-10%] top-1/2 -z-20 h-[46rem] w-[46rem] -translate-y-1/2 rounded-full bg-accent/10 blur-3xl" />
+
+      <Sparkles className="-z-10" />
 
       {/* 3D scene */}
       <div className="absolute inset-0 -z-10 md:left-[38%]">
@@ -24,7 +27,7 @@ export default function Hero() {
         </p>
 
         <h1 id="hero-title" className="font-display mt-6 max-w-4xl text-[2.6rem] leading-[1.04] tracking-tight sm:text-6xl md:text-7xl lg:text-[5.5rem]">
-          Turning Ideas Into <em className="text-accent not-italic">Powerful</em> Digital Experiences.
+          Turning Ideas Into <em className="gold-text not-italic">Powerful</em> Digital Experiences.
         </h1>
 
         <p className="mt-8 max-w-xl text-lg leading-relaxed text-mute md:text-xl">{site.heroText}</p>

@@ -57,7 +57,7 @@ export default function Engineering() {
                         <span className="block font-semibold">{p.name}</span>
                         <span className="text-sm text-mute">${p.price}</span>
                       </span>
-                      <span aria-hidden className={`grid h-6 w-6 place-items-center rounded-full border text-xs ${on ? "border-accent bg-accent text-white" : "border-line"}`}>
+                      <span aria-hidden className={`grid h-6 w-6 place-items-center rounded-full border text-xs ${on ? "border-accent bg-accent text-onaccent" : "border-line"}`}>
                         {on ? "✓" : ""}
                       </span>
                     </button>

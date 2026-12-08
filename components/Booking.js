@@ -184,7 +184,7 @@ export default function Booking() {
                       setStatus("idle");
                     }}
                     className={`aspect-square rounded-xl text-sm transition ${
-                      key === dayKey ? "bg-accent font-bold text-white" : groups[key] ? "border border-line hover:border-accent" : "text-mute/40"
+                      key === dayKey ? "bg-accent font-bold text-onaccent" : groups[key] ? "border border-line hover:border-accent" : "text-mute/40"
                     }`}
                   >
                     {Number(key.slice(8))}
@@ -212,7 +212,7 @@ export default function Booking() {
                       setStatus("idle");
                     }}
                     className={`rounded-xl border px-2 py-2.5 text-sm font-semibold transition ${
-                      slot === ms ? "border-accent bg-accent text-white" : "border-line hover:border-accent"
+                      slot === ms ? "border-accent bg-accent text-onaccent" : "border-line hover:border-accent"
                     }`}
                   >
                     {timeFmt.format(ms)}
