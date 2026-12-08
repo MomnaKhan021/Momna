@@ -19,6 +19,7 @@ export default function Leadership() {
           </p>
           <MediaFrame
             src="/images/momna-desk.webp"
+            srcSet="/images/momna-desk-480.webp 480w, /images/momna-desk.webp 900w, /images/momna-desk-1200.webp 1200w"
             alt="Momna Waryam Khan at her desk"
             width={900}
             height={1196}

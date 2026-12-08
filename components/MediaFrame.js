@@ -5,8 +5,17 @@ import { asset } from "@/data/site";
  * blurred, enlarged copy of itself so any leftover space looks intentional at every screen size.
  * Pass width/height of the source so the frame keeps its natural proportions (no layout shift).
  */
-export function MediaFrame({ src, alt, width, height, className = "", maxHeight = "none", priority = false }) {
+export function MediaFrame({ src, alt, width, height, className = "", maxHeight = "none", priority = false, onError, srcSet = "", sizes = "(max-width: 640px) 92vw, 480px" }) {
   const url = asset(src);
+  const set = srcSet
+    ? srcSet
+        .split(",")
+        .map((x) => {
+          const [p, w] = x.trim().split(/\s+/);
+          return `${asset(p)} ${w}`;
+        })
+        .join(", ")
+    : undefined;
   return (
     <div
       className={`relative isolate w-full overflow-hidden rounded-2xl border border-line bg-raise ${className}`}
@@ -27,6 +36,9 @@ export function MediaFrame({ src, alt, width, height, className = "", maxHeight 
         alt={alt}
         width={width}
         height={height}
+        srcSet={set}
+        onError={onError}
+        sizes={set ? sizes : undefined}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
         className="mx-auto h-full w-full object-contain"

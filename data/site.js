@@ -60,4 +60,4 @@ export const site = {
 };
 
 /** Prefix a /public asset path with the base path (needed on GitHub Pages sub-path hosting). */
-export const asset = (path) => `${basePath}${path}`;
+export const asset = (path) => (/^https?:\/\//.test(path) ? path : `${basePath}${path}`);

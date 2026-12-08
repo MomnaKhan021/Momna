@@ -28,11 +28,11 @@ export default function ProjectGrid({ projects }) {
               aria-pressed={on}
               onClick={() => setActive(f.id)}
               className={`shrink-0 rounded-full border px-5 py-2.5 text-sm font-semibold transition ${
-                on ? "border-accent bg-accent text-ink" : "border-line text-bone hover:border-bone"
+                on ? "border-accent bg-accent text-white" : "border-line text-bone hover:border-bone"
               }`}
             >
               {f.label}
-              <span className={`ml-2 text-xs ${on ? "text-ink/70" : "text-mute"}`}>{counts[f.id]}</span>
+              <span className={`ml-2 text-xs ${on ? "text-white/80" : "text-mute"}`}>{counts[f.id]}</span>
             </button>
           );
         })}

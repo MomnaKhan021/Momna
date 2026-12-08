@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0a0a0d;
-  --color-panel: #111116;
-  --color-raise: #17171e;
-  --color-line: rgba(255, 255, 255, 0.09);
-  --color-bone: #f3efe7;
-  --color-mute: #a09ea9;
-  --color-accent: #ff8a6b;
-  --color-iris: #8ea2ff;
+  --color-ink: #f8f6f1;      /* page background (ivory) */
+  --color-panel: #ffffff;    /* cards */
+  --color-raise: #f0ede5;    /* raised / hover surface */
+  --color-line: rgba(15, 21, 48, 0.12);
+  --color-bone: #0f1530;     /* main text (deep navy) */
+  --color-mute: #565b75;     /* secondary text */
+  --color-accent: #2b3a8f;   /* indigo: buttons, links, highlights */
+  --color-iris: #e0607e;     /* rose: secondary highlight */
 }
 
 html {
@@ -32,7 +32,7 @@ body {
 
 ::selection {
   background: var(--color-accent);
-  color: var(--color-ink);
+  color: #ffffff;
 }
 
 :focus-visible {
@@ -67,7 +67,7 @@ body {
   transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
 }
 .card:hover {
-  border-color: rgba(255, 138, 107, 0.45);
+  border-color: rgba(43, 58, 143, 0.4);
   background: var(--color-raise);
 }
 
@@ -87,10 +87,10 @@ body {
 }
 .btn-primary {
   background: var(--color-accent);
-  color: var(--color-ink);
+  color: #ffffff;
 }
 .btn-primary:hover {
-  background: #ffa088;
+  background: #3a4cb3;
 }
 .btn-ghost {
   border: 1px solid var(--color-line);
@@ -107,7 +107,7 @@ body {
   padding: 0.4rem 0.85rem;
   font-size: 0.85rem;
   color: var(--color-bone);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(15, 21, 48, 0.03);
   transition: border-color 0.25s ease, color 0.25s ease;
 }
 .chip:hover {
@@ -130,7 +130,7 @@ body {
   border-color: var(--color-accent);
 }
 .field::placeholder {
-  color: #8f8d99;
+  color: #6b708a;
 }
 
 .skip-link {
@@ -139,7 +139,7 @@ body {
   top: -4rem;
   z-index: 100;
   background: var(--color-accent);
-  color: var(--color-ink);
+  color: #ffffff;
   padding: 0.6rem 1rem;
   border-radius: 999px;
   font-weight: 700;
@@ -163,7 +163,7 @@ body {
 
 /* Frosted glass surface used across cards, forms and the mobile action bar */
 .glass {
-  background: rgba(23, 23, 30, 0.55);
+  background: rgba(255, 255, 255, 0.68);
   border: 1px solid var(--color-line);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);

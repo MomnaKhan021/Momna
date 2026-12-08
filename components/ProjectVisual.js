@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { MediaFrame } from "./MediaFrame";
 
 /**
@@ -5,8 +8,9 @@ import { MediaFrame } from "./MediaFrame";
  * (No stock or random imagery is ever used as a project screenshot.)
  */
 export default function ProjectVisual({ name, platform, image = "", large = false }) {
-  if (image) {
-    return <MediaFrame src={image} alt={`${name} website screenshot`} width={1280} height={800} />;
+  const [failed, setFailed] = useState(false);
+  if (image && !failed) {
+    return <MediaFrame src={image} alt={`${name} website screenshot`} width={1200} height={750} onError={() => setFailed(true)} />;
   }
 
   const initials = name
@@ -31,7 +35,7 @@ export default function ProjectVisual({ name, platform, image = "", large = fals
         className={`font-display absolute right-4 top-1/2 -translate-y-1/2 select-none leading-none text-transparent ${
           large ? "text-[14rem] md:text-[20rem]" : "text-[8rem]"
         }`}
-        style={{ WebkitTextStroke: "1px rgba(255,255,255,0.12)" }}
+        style={{ WebkitTextStroke: "1px rgba(15,21,48,0.14)" }}
       >
         {initials}
       </span>

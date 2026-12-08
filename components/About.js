@@ -11,6 +11,7 @@ export default function About() {
           <TiltCard className="relative mx-auto w-full max-w-sm sm:max-w-md">
             <MediaFrame
               src="/images/momna-workspace.webp"
+              srcSet="/images/momna-workspace-480.webp 480w, /images/momna-workspace.webp 900w, /images/momna-workspace-1200.webp 1200w"
               alt="Momna Waryam Khan working on her laptop in the office"
               width={900}
               height={1196}
