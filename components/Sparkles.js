@@ -1,4 +1,4 @@
-// Decorative twinkling gold sparkles (pure CSS, deterministic positions, hidden for reduced motion).
+// Decorative twinkling sparkles (pure CSS, deterministic positions, hidden for reduced motion).
 const COUNT = 22;
 const rand = (i, k) => {
   const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453;

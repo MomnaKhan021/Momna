@@ -9,17 +9,21 @@ import MobileCta from "@/components/MobileCta";
 const display = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap" });
 const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 
-const title = `${site.name} | Shopify, WordPress & Next.js Developer · Technical Lead`;
+const title = site.seo.title;
 
 export const metadata = {
   metadataBase: new URL(site.url + "/"),
   title: { default: title, template: `%s | ${site.name}` },
-  description: site.description,
+  description: site.seo.description,
   applicationName: `${site.name} Portfolio`,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   keywords: [
     "Shopify developer",
+    "hire Shopify developer",
+    "Shopify expert freelancer",
+    "Next.js developer for hire",
+    "free website audit",
     "Shopify Plus developer",
     "Shopify Liquid",
     "WordPress developer",
@@ -38,20 +42,20 @@ export const metadata = {
     url: site.url,
     siteName: `${site.name} Portfolio`,
     title,
-    description: site.description,
+    description: site.seo.description,
     images: [{ url: `${site.url}/og.png`, width: 1200, height: 630, alt: `${site.name}, ${site.role}` }],
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description: site.description,
+    description: site.seo.description,
     images: [`${site.url}/og.png`],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
 };
 
 export const viewport = {
-  themeColor: "#0b0a08",
+  themeColor: "#070b14",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,

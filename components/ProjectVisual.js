@@ -7,10 +7,10 @@ import { MediaFrame } from "./MediaFrame";
  * Real screenshot when `image` is provided; otherwise a clean typographic placeholder.
  * (No stock or random imagery is ever used as a project screenshot.)
  */
-export default function ProjectVisual({ name, platform, image = "", large = false }) {
+export default function ProjectVisual({ name, platform, image = "", large = false, bare = false }) {
   const [failed, setFailed] = useState(false);
   if (image && !failed) {
-    return <MediaFrame src={image} alt={`${name} website screenshot`} width={1200} height={750} onError={() => setFailed(true)} />;
+    return <MediaFrame src={image} alt={`${name} website screenshot`} width={1200} height={750} className={bare ? "!rounded-none !border-0" : ""} onError={() => setFailed(true)} />;
   }
 
   const initials = name
@@ -26,16 +26,16 @@ export default function ProjectVisual({ name, platform, image = "", large = fals
     <div
       role="img"
       aria-label={`${name} project placeholder`}
-      className={`relative flex aspect-[16/10] w-full items-end overflow-hidden rounded-2xl border border-line bg-raise ${
-        large ? "p-8 md:p-12" : "p-5"
-      }`}
+      className={`relative flex aspect-[16/10] w-full items-end overflow-hidden bg-raise ${
+        bare ? "" : "rounded-2xl border border-line"
+      } ${large ? "p-8 md:p-12" : "p-5"}`}
     >
       <span
         aria-hidden
         className={`font-display absolute right-4 top-1/2 -translate-y-1/2 select-none leading-none text-transparent ${
           large ? "text-[14rem] md:text-[20rem]" : "text-[8rem]"
         }`}
-        style={{ WebkitTextStroke: "1px rgba(212,175,55,0.3)" }}
+        style={{ WebkitTextStroke: "1px rgba(45,212,191,0.28)" }}
       >
         {initials}
       </span>

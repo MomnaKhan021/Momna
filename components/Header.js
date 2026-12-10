@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { site } from "@/data/site";
+import Logo from "./Logo";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -28,9 +29,7 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="font-display text-xl tracking-tight" aria-label={`${site.name}, home`}>
-          Momna<span className="text-accent">.</span>
-        </Link>
+        <Logo />
 
         <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
           {site.nav.map((n) => (

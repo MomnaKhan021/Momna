@@ -1,5 +1,6 @@
 import { site } from "@/data/site";
 import { services } from "@/data/services";
+import { faqs } from "@/data/faq";
 
 export default function JsonLd() {
   const graph = {
@@ -10,7 +11,7 @@ export default function JsonLd() {
         "@id": `${site.url}/#website`,
         url: `${site.url}/`,
         name: `${site.name} Portfolio`,
-        description: site.description,
+        description: site.seo.description,
         inLanguage: "en",
         publisher: { "@id": `${site.url}/#person` },
       },
@@ -54,6 +55,15 @@ export default function JsonLd() {
             itemOffered: { "@type": "Service", name: s.title, description: s.summary },
           })),
         },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${site.url}/#faq`,
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
       },
     ],
   };

@@ -7,6 +7,12 @@ export const site = {
   company: "Convertt",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://momnakhan021.github.io/momna").replace(/\/$/, ""),
   basePath,
+  // SEO: title <= 60 chars, description <= 160 chars
+  seo: {
+    title: "Momna Waryam Khan | Shopify, WordPress & Next.js Developer",
+    description:
+      "Technical Lead and freelance Shopify, WordPress & Next.js developer. 200+ Shopify stores built. Get a free website audit or book a consultation.",
+  },
   tagline: "Building Digital Experiences That Drive Business Growth.",
   description:
     "I help businesses build, improve, and scale their digital presence through custom website development, eCommerce solutions, software development, SEO, and conversion optimization.",

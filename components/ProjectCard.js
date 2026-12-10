@@ -1,5 +1,6 @@
 import Link from "next/link";
 import ProjectVisual from "./ProjectVisual";
+import BrowserFrame from "./BrowserFrame";
 import TiltCard from "./TiltCard";
 
 export default function ProjectCard({ project }) {
@@ -7,7 +8,9 @@ export default function ProjectCard({ project }) {
   return (
     <TiltCard className="h-full" max={4}>
       <article className="card flex h-full flex-col p-4">
-        <ProjectVisual name={project.name} platform={platform} image={project.image} />
+        <BrowserFrame url={project.url} label={project.name}>
+          <ProjectVisual name={project.name} platform={platform} image={project.image} bare />
+        </BrowserFrame>
 
         <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
           <div className="flex flex-wrap gap-2">

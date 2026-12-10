@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0b0a08;       /* warm black background */
-  --color-panel: #14120e;     /* cards */
-  --color-raise: #1c1913;     /* raised / hover */
-  --color-line: rgba(212, 175, 55, 0.2);
-  --color-bone: #f6efe0;      /* champagne white text */
-  --color-mute: #b8ae94;      /* secondary text */
-  --color-accent: #d4af37;    /* metallic gold */
-  --color-iris: #f5d97a;      /* light gold highlight */
-  --color-onaccent: #14100a;  /* dark text on gold */
+  --color-ink: #070b14;       /* midnight navy background */
+  --color-panel: #0e1424;     /* cards */
+  --color-raise: #151c30;     /* raised / hover */
+  --color-line: rgba(148, 163, 184, 0.17);
+  --color-bone: #eef2f9;      /* primary text */
+  --color-mute: #9aa6bd;      /* secondary text */
+  --color-accent: #2dd4bf;    /* electric teal */
+  --color-iris: #a78bfa;      /* soft violet highlight */
+  --color-onaccent: #04121a;  /* dark text on teal */
 }
 
 html {
@@ -19,7 +19,7 @@ html {
 }
 
 body {
-  background: radial-gradient(60rem 32rem at 85% -8%, rgba(212, 175, 55, 0.12), transparent 70%), radial-gradient(40rem 28rem at 0% 40%, rgba(245, 217, 122, 0.05), transparent 70%), var(--color-ink);
+  background: radial-gradient(60rem 32rem at 85% -8%, rgba(45, 212, 191, 0.11), transparent 70%), radial-gradient(44rem 30rem at 0% 45%, rgba(167, 139, 250, 0.08), transparent 70%), var(--color-ink);
   background-attachment: fixed;
   color: var(--color-bone);
   font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
@@ -69,8 +69,8 @@ body {
   transition: border-color 0.3s ease, background 0.3s ease, transform 0.3s ease;
 }
 .card:hover {
-  box-shadow: 0 18px 50px -24px rgba(212, 175, 55, 0.45);
-  border-color: rgba(245, 217, 122, 0.6);
+  box-shadow: 0 18px 50px -24px rgba(45, 212, 191, 0.45);
+  border-color: rgba(45, 212, 191, 0.6);
   background: var(--color-raise);
 }
 
@@ -89,16 +89,13 @@ body {
   transform: translateY(-2px);
 }
 .btn-primary {
-  background: linear-gradient(120deg, #a8832a 0%, #f5d97a 35%, #d4af37 60%, #fff0b3 80%, #a8832a 100%);
-  background-size: 220% 100%;
-  background-position: 0% 0;
+  background: linear-gradient(120deg, #2dd4bf 0%, #5eead4 55%, #38bdf8 100%);
   color: var(--color-onaccent);
-  box-shadow: 0 6px 28px -8px rgba(212, 175, 55, 0.55);
+  box-shadow: 0 6px 28px -8px rgba(45, 212, 191, 0.55);
 }
 .btn-primary:hover {
-  background-position: 100% 0;
-  filter: none;
-  box-shadow: 0 10px 36px -8px rgba(245, 217, 122, 0.7);
+  filter: brightness(1.08);
+  box-shadow: 0 10px 36px -8px rgba(45, 212, 191, 0.7);
 }
 .btn-primary:hover {
   filter: brightness(1.08);
@@ -118,7 +115,7 @@ body {
   padding: 0.4rem 0.85rem;
   font-size: 0.85rem;
   color: var(--color-bone);
-  background: rgba(212, 175, 55, 0.05);
+  background: rgba(45, 212, 191, 0.05);
   transition: border-color 0.25s ease, color 0.25s ease;
 }
 .chip:hover {
@@ -141,7 +138,7 @@ body {
   border-color: var(--color-accent);
 }
 .field::placeholder {
-  color: #8a8270;
+  color: #7f8aa3;
 }
 
 .skip-link {
@@ -174,7 +171,7 @@ body {
 
 /* Frosted glass surface used across cards, forms and the mobile action bar */
 .glass {
-  background: rgba(20, 18, 14, 0.62);
+  background: rgba(14, 20, 36, 0.62);
   border: 1px solid var(--color-line);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   backdrop-filter: blur(18px) saturate(140%);
@@ -190,17 +187,17 @@ video {
   max-width: 100%;
 }
 
-/* Metallic gold text with a slow shimmer */
-.gold-text {
-  background: linear-gradient(105deg, #a8832a 0%, #f5d97a 25%, #d4af37 45%, #fff3c4 60%, #d4af37 78%, #a8832a 100%);
+/* Accent gradient text with a slow shimmer */
+.accent-text {
+  background: linear-gradient(105deg, #2dd4bf 0%, #7dd3fc 28%, #a78bfa 52%, #2dd4bf 78%, #7dd3fc 100%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
-  animation: gold-shimmer 7s linear infinite;
+  animation: accent-shimmer 7s linear infinite;
 }
-@keyframes gold-shimmer {
+@keyframes accent-shimmer {
   0% { background-position: 0% 0; }
   100% { background-position: 250% 0; }
 }
@@ -208,7 +205,7 @@ video {
 /* Twinkling four-point sparkles */
 .sparkle {
   position: absolute;
-  background: radial-gradient(circle, #fff6cf 0%, #f5d97a 35%, transparent 70%);
+  background: radial-gradient(circle, #e8fffb 0%, #5eead4 35%, transparent 70%);
   clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
   opacity: 0;
   animation: twinkle 4s ease-in-out infinite;
@@ -219,7 +216,7 @@ video {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gold-text { animation: none; }
+  .accent-text { animation: none; }
   .sparkle { animation: none; opacity: 0.35; }
 }
 

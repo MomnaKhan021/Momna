@@ -1,23 +1,23 @@
 # Design System: Momna Waryam Khan Portfolio
 
-Theme: **Black & Gold luxe**. Warm black surfaces, metallic gold accents, champagne text. All values live in `app/globals.css` (`@theme`) so a re-skin is a one-place change.
+Theme: **Midnight & Teal**. Deep navy surfaces, electric teal accent, soft violet highlight. All values live in `app/globals.css` (`@theme`) so a re-skin is a one-place change.
 
 ## 1. Tokens
 
 ### Colour (`@theme`)
 | Token | Value | Use | Contrast on `ink` |
 | --- | --- | --- | --- |
-| `ink` | `#0b0a08` | Page background | n/a |
-| `panel` | `#14120e` | Cards, bands | n/a |
-| `raise` | `#1c1913` | Hover / raised surface, media backing | n/a |
-| `line` | `rgba(212,175,55,.20)` | Borders, dividers | decorative |
-| `bone` | `#f6efe0` | Primary text | 17.3:1 |
-| `mute` | `#b8ae94` | Secondary text | 9.0:1 |
-| `accent` | `#d4af37` | Gold: links, eyebrows, focus | 9.4:1 |
-| `iris` | `#f5d97a` | Light-gold highlight | high |
-| `onaccent` | `#14100a` | Text on gold buttons | 9.0:1 on gold |
+| `ink` | `#070b14` | Page background | n/a |
+| `panel` | `#0e1424` | Cards, bands | n/a |
+| `raise` | `#151c30` | Hover / raised surface, browser-frame bar | n/a |
+| `line` | `rgba(148,163,184,.17)` | Borders, dividers | decorative |
+| `bone` | `#eef2f9` | Primary text | 17:1 |
+| `mute` | `#9aa6bd` | Secondary text | 8.0:1 |
+| `accent` | `#2dd4bf` | Teal: links, eyebrows, focus, buttons | 10.6:1 |
+| `iris` | `#a78bfa` | Violet highlight (logo dot, 3D, gradient) | decorative |
+| `onaccent` | `#04121a` | Text on teal buttons | 10:1 on teal |
 
-`#0b0a08` is repeated once in `app/layout.js` as `themeColor` (a `<meta>` tag can't read CSS variables). Keep it in sync with `ink`.
+`#070b14` is repeated once in `app/layout.js` as `themeColor` (a `<meta>` tag can't read CSS variables). Keep it in sync with `ink`.
 
 ### Typography
 - Display: **Fraunces** (`.font-display`), body: **Manrope**.
@@ -39,18 +39,21 @@ Every home-page section is `<section class="wrap section-y">` or `<section class
 ### Radius, elevation, motion
 - Radius: `rounded-2xl` (cards, media), `rounded-3xl` (large panels/forms), `rounded-full` (buttons, chips).
 - Elevation: gold-tinted glow on card hover; `.btn-primary` carries a soft gold shadow.
-- Motion: `Reveal` (fade up 24px, 0.7s), `.gold-text` shimmer (7s), `.sparkle` twinkle. **All motion respects `prefers-reduced-motion`.**
+- Motion: `Reveal` (fade up 24px, 0.7s), `.accent-text` shimmer (7s), `.sparkle` twinkle. **All motion respects `prefers-reduced-motion`.**
 
 ## 2. Components
 
 | Component | Variants / props | States | Notes |
 | --- | --- | --- | --- |
-| `.btn` + `.btn-primary` / `.btn-ghost` | primary (gold gradient), ghost (outline) | hover lifts 2px; primary shifts gradient | Min height ≈ 44px |
+| `.btn` + `.btn-primary` / `.btn-ghost` | primary (teal gradient), ghost (outline) | hover lifts 2px; primary shifts gradient | Min height ≈ 44px |
 | `.chip` | static or toggle (`peer-checked`) | hover gold; focus-visible ring | Used for tags, filters, focus areas |
 | `.card` | default | hover: gold border + glow | Content cards |
 | `.glass` | n/a | n/a | Frosted surface (blur 18px) for forms, header, mobile bar |
 | `.field` | input, select, textarea | focus gold border; placeholder 5.2:1 | Labels always visible above field |
 | `MediaFrame` / `MediaVideo` | `src`, `srcSet`, `width`, `height`, `maxHeight` | `onError` fallback upstream | Never crops: `object-contain` over blurred copy |
+| `BrowserFrame` | `url`, `label` | n/a | Browser-window chrome around project screenshots |
+| `FeaturedProjects` | alternating 7/5 columns | hover lifts frame | Top three live projects |
+| `Logo` / `LogoMark` | n/a | n/a | M-peaks mark + wordmark; favicon in `app/icon.svg` |
 | `ProjectVisual` | image or typographic placeholder | falls back if screenshot fails | Screenshots from live URL via thum.io |
 | `ProjectCard` / `ProjectGrid` | filters: All / Shopify / WordPress / Custom / eCommerce | `aria-pressed`, empty state | 3D tilt on fine pointers only |
 | `SectionHeading` | `eyebrow`, `title`, `text` | n/a | Uses `.h2` |

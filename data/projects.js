@@ -39,27 +39,22 @@ export const projects = [
   shopify("Nebuluxury", "", {
     description: "Custom popup, multiple product selection and subscription functionality.",
     caseStudy: true,
-    featured: true,
   }),
   shopify("BYEDIT", "", {
     description: "Product page redesign with Tabby installment integration.",
     caseStudy: true,
-    featured: true,
   }),
   shopify("ETHNC", "", {
     description: "Figma-to-Shopify collection page implementation.",
     caseStudy: true,
-    featured: true,
   }),
   shopify("Image1993", "", {
     description: "Custom implementation using the Dawn 12.0.0 theme.",
     caseStudy: true,
-    featured: true,
   }),
   shopify("BuyLarine", "", {
     description: "Custom newsletter module development.",
     caseStudy: true,
-    featured: true,
   }),
 
   // Custom development
@@ -85,9 +80,9 @@ export const projects = [
   },
 
   // Live links provided
-  shopify("FitFuel", "https://fitfuel.ae/"),
-  shopify("Maju Superfoods", "https://majusuperfoods.com/"),
-  shopify("Playr Youth", "https://playryouth.com/"),
+  shopify("FitFuel", "https://fitfuel.ae/", { featured: true, description: "Shopify eCommerce store for a UAE fitness and nutrition brand." }),
+  shopify("Maju Superfoods", "https://majusuperfoods.com/", { featured: true }),
+  shopify("Playr Youth", "https://playryouth.com/", { featured: true }),
   shopify("Eye of Love", "https://www.eyeoflove.com/"),
   shopify("My Olivea", "https://www.myolivea.com/"),
   shopify("Get Pure Filth", "https://www.getpurefilth.com/"),

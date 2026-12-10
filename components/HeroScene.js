@@ -43,8 +43,8 @@ export default function HeroScene() {
       const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
       camera.position.set(0, 0, 8);
 
-      const ACCENT = 0xd4af37;
-      const IRIS = 0xf5d97a;
+      const ACCENT = 0x2dd4bf;
+      const IRIS = 0xa78bfa;
 
       const group = new THREE.Group();
       scene.add(group);
@@ -52,11 +52,11 @@ export default function HeroScene() {
       // Core: metallic torus knot
       const knotGeo = new THREE.TorusKnotGeometry(0.95, 0.3, 220, 28, 2, 3);
       const knotMat = new THREE.MeshStandardMaterial({
-        color: 0xd4af37,
-        metalness: 0.9,
-        roughness: 0.28,
-        emissive: 0x7a5a10,
-        emissiveIntensity: 0.25,
+        color: 0x1b2a4a,
+        metalness: 0.85,
+        roughness: 0.25,
+        emissive: 0x0f766e,
+        emissiveIntensity: 0.35,
       });
       const knot = new THREE.Mesh(knotGeo, knotMat);
       group.add(knot);
@@ -100,13 +100,13 @@ export default function HeroScene() {
       }
       const pGeo = new THREE.BufferGeometry();
       pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
-      const pMat = new THREE.PointsMaterial({ color: 0xf5d97a, size: 0.035, transparent: true, opacity: 0.8, sizeAttenuation: true });
+      const pMat = new THREE.PointsMaterial({ color: 0x99f6e4, size: 0.035, transparent: true, opacity: 0.8, sizeAttenuation: true });
       const points = new THREE.Points(pGeo, pMat);
       scene.add(points);
 
       // Lights
-      scene.add(new THREE.AmbientLight(0xffe9b0, 0.5));
-      const key = new THREE.DirectionalLight(0xfff1c9, 3.2);
+      scene.add(new THREE.AmbientLight(0xbfd8ff, 0.5));
+      const key = new THREE.DirectionalLight(0xd5f7ff, 3.2);
       key.position.set(4, 5, 6);
       scene.add(key);
       const rim = new THREE.PointLight(IRIS, 40, 20);

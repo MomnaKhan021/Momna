@@ -13,7 +13,7 @@ export default function Contact() {
       <Reveal className="max-w-4xl">
         <p className="eyebrow">11 · Contact</p>
         <h2 id="contact-title" className="h2 h2-xl">
-          Let&apos;s build something <em className="gold-text not-italic">worth launching</em>.
+          Let&apos;s build something <em className="accent-text not-italic">worth launching</em>.
         </h2>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mute">
           Tell me about your project, or book a consultation and I&apos;ll audit your site with you.

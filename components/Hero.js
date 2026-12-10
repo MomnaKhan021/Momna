@@ -26,11 +26,21 @@ export default function Hero() {
           {site.role} at {site.company}
         </p>
 
-        <h1 id="hero-title" className="font-display mt-6 max-w-4xl text-[2.6rem] leading-[1.04] tracking-tight sm:text-6xl md:text-7xl lg:text-[5.5rem]">
-          Turning Ideas Into <em className="gold-text not-italic">Powerful</em> Digital Experiences.
+        <h1 id="hero-title" className="mt-6 max-w-4xl tracking-tight">
+          <span className="block text-base font-semibold tracking-normal text-accent sm:text-lg md:text-xl">
+            Shopify, WordPress &amp; Next.js Developer
+          </span>
+          <span className="font-display mt-3 block text-[2.6rem] leading-[1.04] sm:text-6xl md:text-7xl lg:text-[5.5rem]">
+            Turning Ideas Into <em className="accent-text not-italic">Powerful</em> Digital Experiences.
+          </span>
         </h1>
 
-        <p className="mt-8 max-w-xl text-lg leading-relaxed text-mute md:text-xl">{site.heroText}</p>
+        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-mute md:text-xl">
+          I&apos;m {site.name}, a {site.role} at {site.company}. I build high-performing <strong className="font-semibold text-bone">Shopify stores</strong>,{" "}
+          <strong className="font-semibold text-bone">WordPress websites</strong> and custom{" "}
+          <strong className="font-semibold text-bone">Next.js software</strong>, backed by technical SEO and conversion optimization, for
+          businesses worldwide.
+        </p>
 
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <Link href="/#audit" className="btn btn-primary">
