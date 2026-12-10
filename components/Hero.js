@@ -2,6 +2,7 @@ import Link from "next/link";
 import { site } from "@/data/site";
 import HeroSceneLoader from "./HeroSceneLoader";
 import Sparkles from "./Sparkles";
+import HeroShowcase from "./HeroShowcase";
 
 export default function Hero() {
   return (
@@ -12,12 +13,13 @@ export default function Hero() {
       <Sparkles className="-z-10" />
 
       {/* 3D scene */}
-      <div className="absolute inset-0 -z-10 md:left-[38%]">
+      <div className="absolute inset-0 -z-10 opacity-40">
         <HeroSceneLoader />
       </div>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-ink via-ink/70 to-transparent md:via-ink/40" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/30 via-transparent to-ink" />
 
-      <div className="mx-auto flex min-h-[100svh] max-w-7xl flex-col justify-center px-4 pb-16 pt-28 sm:px-6">
+      <div className="wrap grid min-h-[100svh] items-center gap-16 pb-24 pt-28 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+        <div className="flex flex-col">
         <p className="glass inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-xs text-bone/90 sm:text-sm">
           <span aria-hidden className="h-2 w-2 rounded-full bg-accent" />
           Open to freelance projects &amp; remote roles
@@ -26,16 +28,16 @@ export default function Hero() {
           {site.role} at {site.company}
         </p>
 
-        <h1 id="hero-title" className="mt-6 max-w-4xl tracking-tight">
+        <h1 id="hero-title" className="mt-6 tracking-tight">
           <span className="block text-base font-semibold tracking-normal text-accent sm:text-lg md:text-xl">
             Shopify, WordPress &amp; Next.js Developer
           </span>
-          <span className="font-display mt-3 block text-[2.6rem] leading-[1.04] sm:text-6xl md:text-7xl lg:text-[5.5rem]">
+          <span className="font-display mt-3 block text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[4.2rem] xl:text-[4.8rem]">
             Turning Ideas Into <em className="accent-text not-italic">Powerful</em> Digital Experiences.
           </span>
         </h1>
 
-        <p className="mt-8 max-w-2xl text-lg leading-relaxed text-mute md:text-xl">
+        <p className="mt-8 max-w-xl text-lg leading-relaxed text-mute">
           I&apos;m {site.name}, a {site.role} at {site.company}. I build high-performing <strong className="font-semibold text-bone">Shopify stores</strong>,{" "}
           <strong className="font-semibold text-bone">WordPress websites</strong> and custom{" "}
           <strong className="font-semibold text-bone">Next.js software</strong>, backed by technical SEO and conversion optimization, for
@@ -67,11 +69,12 @@ export default function Hero() {
             </li>
           ))}
         </ul>
+        </div>
+
+        <HeroShowcase />
       </div>
 
-      <div aria-hidden className="pointer-events-none absolute bottom-6 left-1/2 hidden -translate-x-1/2 text-xs tracking-[0.3em] text-mute md:block">
-        SCROLL
-      </div>
+      
     </section>
   );
 }

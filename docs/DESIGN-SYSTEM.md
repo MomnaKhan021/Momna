@@ -53,7 +53,7 @@ Every home-page section is `<section class="wrap section-y">` or `<section class
 | `MediaFrame` / `MediaVideo` | `src`, `srcSet`, `width`, `height`, `maxHeight` | `onError` fallback upstream | Never crops: `object-contain` over blurred copy |
 | `BrowserFrame` | `url`, `label` | n/a | Browser-window chrome around project screenshots |
 | `FeaturedProjects` | alternating 7/5 columns | hover lifts frame | Top three live projects |
-| `Logo` / `LogoMark` | n/a | n/a | M-peaks mark + wordmark; favicon in `app/icon.svg` |
+| `Logo` / `LogoMark` | n/a | n/a | Round portrait with teal ring + full name; favicon is the same portrait (`app/icon.png`, `app/apple-icon.png`) |
 | `ProjectVisual` | image or typographic placeholder | falls back if screenshot fails | Screenshots from live URL via thum.io |
 | `ProjectCard` / `ProjectGrid` | filters: All / Shopify / WordPress / Custom / eCommerce | `aria-pressed`, empty state | 3D tilt on fine pointers only |
 | `SectionHeading` | `eyebrow`, `title`, `text` | n/a | Uses `.h2` |
