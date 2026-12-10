@@ -25,8 +25,8 @@ export default function Engineering() {
   const total = subscribe ? subtotal * (1 - SUB_DISCOUNT) : subtotal;
 
   return (
-    <section id="engineering" className="border-y border-line bg-panel/40" aria-labelledby="eng-title">
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-32">
+    <section id="engineering" className="band" aria-labelledby="eng-title">
+      <div className="wrap section-y">
         <SectionHeading
           id="eng-title"
           eyebrow="07 · Engineering"

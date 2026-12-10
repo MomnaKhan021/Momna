@@ -8,11 +8,11 @@ const topics = ["Website development", "Shopify projects", "Custom software", "B
 
 export default function Contact() {
   return (
-    <section id="contact" className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-40" aria-labelledby="contact-title">
+    <section id="contact" className="relative wrap section-y" aria-labelledby="contact-title">
       <Sparkles />
       <Reveal className="max-w-4xl">
         <p className="eyebrow">11 · Contact</p>
-        <h2 id="contact-title" className="font-display mt-4 text-4xl leading-[1.06] sm:text-5xl md:text-7xl">
+        <h2 id="contact-title" className="h2 h2-xl">
           Let&apos;s build something <em className="gold-text not-italic">worth launching</em>.
         </h2>
         <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mute">

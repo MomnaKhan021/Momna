@@ -11,7 +11,7 @@ const steps = [
 
 export default function Audit() {
   return (
-    <section id="audit" className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-32" aria-labelledby="audit-title">
+    <section id="audit" className="relative wrap section-y" aria-labelledby="audit-title">
       <SectionHeading
         id="audit-title"
         eyebrow="09 · Free website audit"

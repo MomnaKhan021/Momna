@@ -5,11 +5,11 @@ import Reveal from "./Reveal";
 
 export default function Leadership() {
   return (
-    <section id="leadership" className="border-y border-line bg-panel/40" aria-labelledby="lead-title">
-      <div className="mx-auto grid max-w-7xl gap-14 px-4 py-20 sm:px-6 md:grid-cols-[0.8fr_1.2fr] md:py-36 lg:gap-20">
+    <section id="leadership" className="band" aria-labelledby="lead-title">
+      <div className="wrap section-y grid gap-14 md:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <Reveal>
           <p className="eyebrow">04 · Leadership</p>
-          <h2 id="lead-title" className="font-display mt-4 text-4xl leading-[1.08] md:text-6xl">
+          <h2 id="lead-title" className="h2">
             {site.role}
             <span className="block text-mute">at {site.company}</span>
           </h2>

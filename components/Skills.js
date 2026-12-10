@@ -4,7 +4,7 @@ import Reveal from "./Reveal";
 
 export default function Skills() {
   return (
-    <section id="skills" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-40" aria-labelledby="skills-title">
+    <section id="skills" className="wrap section-y" aria-labelledby="skills-title">
       <SectionHeading
         id="skills-title"
         eyebrow="06 · Toolkit"

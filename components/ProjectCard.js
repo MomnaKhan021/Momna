@@ -12,7 +12,7 @@ export default function ProjectCard({ project }) {
         <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
           <div className="flex flex-wrap gap-2">
             {[...project.platforms, ...project.tags].map((t) => (
-              <span key={t} className="rounded-full border border-line px-2.5 py-0.5 text-[0.7rem] text-mute">
+              <span key={t} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-mute">
                 {t}
               </span>
             ))}

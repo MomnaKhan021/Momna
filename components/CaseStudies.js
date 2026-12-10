@@ -5,8 +5,8 @@ import Reveal from "./Reveal";
 
 export default function CaseStudies() {
   return (
-    <section id="case-studies" className="border-y border-line bg-panel/40" aria-labelledby="cs-title">
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-36">
+    <section id="case-studies" className="band" aria-labelledby="cs-title">
+      <div className="wrap section-y">
         <SectionHeading
           id="cs-title"
           eyebrow="02 · Case studies"

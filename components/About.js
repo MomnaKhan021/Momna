@@ -5,7 +5,7 @@ import { MediaFrame } from "./MediaFrame";
 
 export default function About() {
   return (
-    <section id="about" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-40" aria-labelledby="about-title">
+    <section id="about" className="wrap section-y" aria-labelledby="about-title">
       <div className="grid items-center gap-14 md:grid-cols-[0.9fr_1.1fr] md:gap-20">
         <Reveal>
           <TiltCard className="relative mx-auto w-full max-w-sm sm:max-w-md">
@@ -38,7 +38,7 @@ export default function About() {
         <div>
           <Reveal>
             <p className="eyebrow">About me</p>
-            <h2 id="about-title" className="font-display mt-4 text-4xl leading-[1.08] md:text-6xl">
+            <h2 id="about-title" className="h2">
               Developer first. Lead by experience.
             </h2>
           </Reveal>
