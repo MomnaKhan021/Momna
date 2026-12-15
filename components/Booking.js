@@ -1,12 +1,17 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import { site } from "@/data/site";
 import { submitForm } from "@/lib/submit";
 
+// FullCalendar touches `window`, so it loads in the browser only.
+const ConsultCalendar = dynamic(() => import("./ConsultCalendar"), {
+  ssr: false,
+  loading: () => <p className="mt-6 text-sm text-mute">Loading calendar…</p>,
+});
+
 const A = site.booking.availability;
-const pad = (n) => String(n).padStart(2, "0");
-const COMMON_ZONES = ["Asia/Karachi", "Asia/Dubai", "Europe/London", "Europe/Berlin", "America/New_York", "America/Chicago", "America/Los_Angeles", "Australia/Sydney", "UTC"];
 
 /** All bookable slots (as UTC milliseconds) for the next A.daysAhead days. Availability is defined in A.timezone. */
 function buildSlots(nowMs) {
@@ -31,8 +36,6 @@ export default function Booking() {
   const embedUrl = site.booking.url;
   const [now, setNow] = useState(null);
   const [tz, setTz] = useState("UTC");
-  const [monthIdx, setMonthIdx] = useState(0);
-  const [dayKey, setDayKey] = useState("");
   const [slot, setSlot] = useState(null);
   const [status, setStatus] = useState("idle"); // idle | sending | sent | mailto
 
@@ -41,27 +44,7 @@ export default function Booking() {
     setTz(Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC");
   }, []);
 
-  const zones = useMemo(() => Array.from(new Set([tz, ...COMMON_ZONES])), [tz]);
-
-  const { groups, months } = useMemo(() => {
-    if (!now) return { groups: {}, months: [] };
-    const keyFmt = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" });
-    const g = {};
-    for (const ms of buildSlots(now)) (g[keyFmt.format(ms)] ||= []).push(ms);
-    const m = Array.from(new Set(Object.keys(g).map((k) => k.slice(0, 7)))).sort();
-    return { groups: g, months: m };
-  }, [now, tz]);
-
-  // Keep the selection valid when the time zone or available days change.
-  useEffect(() => {
-    const keys = Object.keys(groups).sort();
-    if (!keys.length) return;
-    if (!dayKey || !groups[dayKey]) {
-      setDayKey(keys[0]);
-      setMonthIdx(0);
-      setSlot(null);
-    }
-  }, [groups, dayKey]);
+  const slots = useMemo(() => (now ? buildSlots(now) : []), [now]);
 
   if (embedUrl) {
     return (
@@ -78,19 +61,8 @@ export default function Booking() {
     );
   }
 
-  const month = months[monthIdx];
   const timeFmt = new Intl.DateTimeFormat(undefined, { timeZone: tz, hour: "numeric", minute: "2-digit" });
   const longFmt = new Intl.DateTimeFormat(undefined, { timeZone: tz, weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  const monthFmt = new Intl.DateTimeFormat(undefined, { timeZone: "UTC", month: "long", year: "numeric" });
-
-  const cells = [];
-  if (month) {
-    const [y, mo] = month.split("-").map(Number);
-    const lead = new Date(Date.UTC(y, mo - 1, 1)).getUTCDay();
-    const count = new Date(Date.UTC(y, mo, 0)).getUTCDate();
-    for (let i = 0; i < lead; i++) cells.push(null);
-    for (let d = 1; d <= count; d++) cells.push(`${y}-${pad(mo)}-${pad(d)}`);
-  }
 
   const pktFmt = new Intl.DateTimeFormat("en-GB", {
     timeZone: A.timezone,
@@ -135,93 +107,26 @@ export default function Booking() {
     <div id="book" className="glass rounded-3xl p-5 sm:p-8">
       <p className="eyebrow">Free consultation · {A.slotMinutes} minutes</p>
       <h3 className="font-display mt-3 text-2xl sm:text-3xl">{site.booking.label}</h3>
-      <p className="mt-2 text-sm text-mute" id="book-help">Choose a day and time. Times are shown in your local time zone.</p>
+      <p className="mt-2 text-sm text-mute" id="book-help">Pick a day and time on the calendar below.</p>
 
       {!now ? (
         <p className="mt-8 text-sm text-mute">Loading availability…</p>
       ) : (
         <>
-          <label className="mt-5 grid gap-2 text-sm">
-            <span className="text-mute">Time zone</span>
-            <select className="field" value={tz} onChange={(e) => setTz(e.target.value)}>
-              {zones.map((z) => (
-                <option key={z} value={z}>
-                  {z.replace(/_/g, " ")}
-                </option>
-              ))}
-            </select>
-          </label>
-
-          {/* Month calendar */}
-          <div className="mt-6" role="group" aria-label="Choose a date">
-            <div className="mb-3 flex items-center justify-between">
-              <button type="button" className="chip" onClick={() => setMonthIdx((i) => Math.max(0, i - 1))} disabled={monthIdx === 0} aria-label="Previous month">
-                ←
-              </button>
-              <p className="font-display text-lg">{month ? monthFmt.format(new Date(`${month}-01T00:00:00Z`)) : ""}</p>
-              <button type="button" className="chip" onClick={() => setMonthIdx((i) => Math.min(months.length - 1, i + 1))} disabled={monthIdx >= months.length - 1} aria-label="Next month">
-                →
-              </button>
-            </div>
-            <div className="grid grid-cols-7 gap-1 text-center text-xs text-mute">
-              {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((d) => (
-                <span key={d} className="py-1">
-                  {d}
-                </span>
-              ))}
-            </div>
-            <div className="mt-1 grid grid-cols-7 gap-1">
-              {cells.map((key, i) =>
-                key ? (
-                  <button
-                    key={key}
-                    type="button"
-                    disabled={!groups[key]}
-                    aria-pressed={key === dayKey}
-                    aria-label={groups[key] ? `${longFmt.format(groups[key][0])}, times available` : `${key}, unavailable`}
-                    onClick={() => {
-                      setDayKey(key);
-                      setSlot(null);
-                      setStatus("idle");
-                    }}
-                    className={`aspect-square rounded-xl text-sm transition ${
-                      key === dayKey ? "bg-accent font-bold text-onaccent" : groups[key] ? "border border-line hover:border-accent" : "text-mute/40"
-                    }`}
-                  >
-                    {Number(key.slice(8))}
-                  </button>
-                ) : (
-                  <span key={`e${i}`} />
-                )
-              )}
-            </div>
+          <p className="mt-4 text-sm text-mute">
+            Times are shown in your time zone: <strong className="text-bone">{tz.replace(/_/g, " ")}</strong>. Click an available time.
+          </p>
+          <div className="mt-4">
+            <ConsultCalendar
+              slots={slots}
+              selected={slot}
+              slotMinutes={A.slotMinutes}
+              onSelect={(ms) => {
+                setSlot(ms);
+                setStatus("idle");
+              }}
+            />
           </div>
-
-          {/* Time slots */}
-          {dayKey && groups[dayKey] && (
-            <div className="mt-6">
-              <p className="text-sm text-mute">{longFmt.format(groups[dayKey][0])}</p>
-              <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4">
-                {groups[dayKey].map((ms) => (
-                  <button
-                    key={ms}
-                    type="button"
-                    aria-pressed={slot === ms}
-                    aria-label={`${timeFmt.format(ms)} on ${longFmt.format(ms)}`}
-                    onClick={() => {
-                      setSlot(ms);
-                      setStatus("idle");
-                    }}
-                    className={`rounded-xl border px-2 py-2.5 text-sm font-semibold transition ${
-                      slot === ms ? "border-accent bg-accent text-onaccent" : "border-line hover:border-accent"
-                    }`}
-                  >
-                    {timeFmt.format(ms)}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
 
           {/* Details */}
           {slot && (
