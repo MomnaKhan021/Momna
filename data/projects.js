@@ -86,13 +86,15 @@ export const projects = [
   shopify("Eye of Love", "https://www.eyeoflove.com/", {
     caseStudy: true,
     description: "Shopify store for pheromone-infused fragrances and wellness products.",
+    // Their site crashes automated screenshot tools, so a real in-store image is used instead.
+    image: "https://www.eyeoflove.com/cdn/shop/files/3F6A6686.jpg?width=900",
   }),
   shopify("My Olivea", "https://www.myolivea.com/"),
   shopify("Get Pure Filth", "https://www.getpurefilth.com/"),
 
   // Names ready, links to be added later
   shopify("BioLight Product"),
-  shopify("SmileWhite"),
+  shopify("SmileWhite UK", "https://www.smilewhite.co.uk/"),
   shopify("Eman Labs"),
   shopify("Rhokea"),
   shopify("Alunia Jewellery"),
