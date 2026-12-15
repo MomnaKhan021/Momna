@@ -7,6 +7,27 @@
  */
 export const caseStudies = [
   {
+    slug: "eye-of-love",
+    name: "Eye of Love",
+    platform: "Shopify",
+    summary: "Shopify store for pheromone-infused fragrances and wellness products.",
+    overview:
+      "A Shopify store selling pheromone-infused fragrances and wellness products for men and women, with bundles, gift sets and a fragrance quiz.",
+    requirements: [],
+    challenges: [],
+    contribution: [],
+    technologies: ["Shopify"],
+    implementation: "",
+    url: "https://www.eyeoflove.com/",
+    // Images from inside the live store (product and bundle pages). square = product-style frame.
+    gallery: [
+      { src: "https://www.eyeoflove.com/cdn/shop/files/EOL_N52_listing_image3.jpg?width=900", alt: "N52 Magnetic Pheromone Cologne product image" },
+      { src: "https://www.eyeoflove.com/cdn/shop/files/3F6A6686.jpg?width=900", alt: "Matchmaker Red Diamond Layering Bundle" },
+      { src: "https://www.eyeoflove.com/cdn/shop/files/3F6A6693.jpg?width=900", alt: "Matchmaker Black Diamond Layering Bundle" },
+      { src: "https://www.eyeoflove.com/cdn/shop/files/3F6A6681.jpg?width=900", alt: "Matchmaker Red Diamond On The Go Bundle" },
+    ],
+  },
+  {
     slug: "nebuluxury",
     name: "Nebuluxury",
     platform: "Shopify",

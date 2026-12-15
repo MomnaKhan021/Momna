@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { caseStudies } from "@/data/caseStudies";
 import { site } from "@/data/site";
 import ProjectVisual from "@/components/ProjectVisual";
+import { MediaFrame } from "@/components/MediaFrame";
 
 export const dynamicParams = false;
 
@@ -71,6 +72,18 @@ export default async function CaseStudyPage({ params }) {
 
       <div className="mt-14">
         {study.overview && <Block label="Project overview"><p>{study.overview}</p></Block>}
+        {study.gallery?.length > 0 && (
+          <Block label="Inside the store">
+            <ul className="grid gap-4 sm:grid-cols-2">
+              {study.gallery.map((g) => (
+                <li key={g.src}>
+                  <MediaFrame src={g.src} alt={g.alt} width={1} height={1} sizes="(max-width: 640px) 92vw, 420px" />
+                  <p className="mt-2 text-sm text-mute">{g.alt}</p>
+                </li>
+              ))}
+            </ul>
+          </Block>
+        )}
         {study.requirements?.length > 0 && (
           <Block label="Client requirements"><List items={study.requirements} /></Block>
         )}

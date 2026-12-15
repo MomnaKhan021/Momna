@@ -83,7 +83,10 @@ export const projects = [
   shopify("FitFuel", "https://fitfuel.ae/", { featured: true, description: "Shopify eCommerce store for a UAE fitness and nutrition brand." }),
   shopify("Maju Superfoods", "https://majusuperfoods.com/", { featured: true }),
   shopify("Playr Youth", "https://playryouth.com/", { featured: true }),
-  shopify("Eye of Love", "https://www.eyeoflove.com/"),
+  shopify("Eye of Love", "https://www.eyeoflove.com/", {
+    caseStudy: true,
+    description: "Shopify store for pheromone-infused fragrances and wellness products.",
+  }),
   shopify("My Olivea", "https://www.myolivea.com/"),
   shopify("Get Pure Filth", "https://www.getpurefilth.com/"),
 
