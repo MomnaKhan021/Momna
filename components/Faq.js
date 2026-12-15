@@ -5,7 +5,7 @@ import { faqs } from "@/data/faq";
 export default function Faq() {
   return (
     <section id="faq" className="wrap wrap-narrow section-y" aria-labelledby="faq-title">
-      <SectionHeading id="faq-title" eyebrow="10 · FAQ" title="Questions, answered." />
+      <SectionHeading id="faq-title" eyebrow="FAQ" title="Questions, answered." />
       <div className="mt-10 divide-y divide-line border-y border-line">
         {faqs.map((f) => (
           <details key={f.q} className="group py-5">

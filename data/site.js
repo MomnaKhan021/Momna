@@ -46,6 +46,8 @@ export const site = {
   },
   // Forms post here. Default is FormSubmit (no account needed; the first submission sends you a one-time
 // activation email). Replace via NEXT_PUBLIC_FORM_ENDPOINT to use Formspree / Web3Forms / your own API.
+  // Google Apps Script web-app URL that stores every lead in your Google Sheet (see docs/LEADS-SETUP.md).
+  leadsEndpoint: process.env.NEXT_PUBLIC_LEADS_ENDPOINT || "",
   formEndpoint: process.env.NEXT_PUBLIC_FORM_ENDPOINT || "https://formsubmit.co/ajax/momnakhan021@gmail.com",
   // Intro video: drop a file in /public/videos and set src, e.g. "/videos/intro.mp4".
   // width/height = the video's real size, so it is never cropped.
@@ -56,11 +58,11 @@ export const site = {
     { value: "10+", label: "Custom builds" },
   ],
   nav: [
+    { href: "/#about", label: "About" },
+    { href: "/#services", label: "Services" },
     { href: "/#work", label: "Work" },
-    { href: "/#journey", label: "Experience" },
-    { href: "/#services", label: "Capabilities" },
-    { href: "/#engineering", label: "Engineering" },
     { href: "/#audit", label: "Free Audit" },
+    { href: "/#faq", label: "FAQ" },
     { href: "/#contact", label: "Contact" },
   ],
 };

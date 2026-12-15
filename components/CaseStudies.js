@@ -9,7 +9,7 @@ export default function CaseStudies() {
       <div className="wrap section-y">
         <SectionHeading
           id="cs-title"
-          eyebrow="02 · Case studies"
+          eyebrow="Case studies"
           title="A closer look at the work behind the screens."
           text="Specific features and implementations I built on selected projects."
         />

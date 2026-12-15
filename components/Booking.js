@@ -108,6 +108,7 @@ export default function Booking() {
     if (fd.get("company")) return;
     setStatus("sending");
     const result = await submitForm({
+      type: "booking",
       subject: `Consultation booking request: ${fd.get("name")} on ${longFmt.format(slot)}`,
       fields: {
         name: fd.get("name"),

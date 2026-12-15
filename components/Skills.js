@@ -7,7 +7,7 @@ export default function Skills() {
     <section id="skills" className="wrap section-y" aria-labelledby="skills-title">
       <SectionHeading
         id="skills-title"
-        eyebrow="06 · Toolkit"
+        eyebrow="Toolkit"
         title="The toolkit behind the work."
       />
 

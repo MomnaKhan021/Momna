@@ -14,8 +14,8 @@ export default function Audit() {
     <section id="audit" className="relative wrap section-y" aria-labelledby="audit-title">
       <SectionHeading
         id="audit-title"
-        eyebrow="09 · Free website audit"
-        title="Find out what's holding your site back."
+        eyebrow="Free website audit"
+        title="How healthy is your website?"
         text="Request an audit and book a consultation in one step, or pick a slot on my calendar."
       />
 

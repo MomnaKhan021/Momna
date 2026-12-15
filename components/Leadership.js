@@ -8,7 +8,7 @@ export default function Leadership() {
     <section id="leadership" className="band" aria-labelledby="lead-title">
       <div className="wrap section-y grid gap-14 md:grid-cols-[0.8fr_1.2fr] lg:gap-20">
         <Reveal>
-          <p className="eyebrow">04 · Leadership</p>
+          <p className="eyebrow">Leadership</p>
           <h2 id="lead-title" className="h2">
             {site.role}
             <span className="block text-mute">at {site.company}</span>

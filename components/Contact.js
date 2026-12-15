@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { site } from "@/data/site";
+import { site, asset } from "@/data/site";
 import Reveal from "./Reveal";
-import Sparkles from "./Sparkles";
 import ContactForm from "./ContactForm";
 
 const topics = ["Website development", "Shopify projects", "Custom software", "Business automation", "Technical consultation"];
@@ -9,27 +8,39 @@ const topics = ["Website development", "Shopify projects", "Custom software", "B
 export default function Contact() {
   return (
     <section id="contact" className="relative wrap section-y" aria-labelledby="contact-title">
-      <Sparkles />
-      <Reveal className="max-w-4xl">
-        <p className="eyebrow">11 · Contact</p>
-        <h2 id="contact-title" className="h2 h2-xl">
-          Let&apos;s build something <em className="accent-text not-italic">worth launching</em>.
-        </h2>
-        <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mute">
-          Tell me about your project, or book a consultation and I&apos;ll audit your site with you.
-        </p>
-        <ul className="mt-8 flex flex-wrap gap-2">
-          {topics.map((t) => (
-            <li key={t} className="chip">
-              {t}
-            </li>
-          ))}
-        </ul>
+      <Reveal className="grid items-center gap-10 lg:grid-cols-[1.3fr_0.7fr]">
+        <div>
+          <p className="eyebrow">Contact</p>
+          <h2 id="contact-title" className="h2 h2-xl">
+            Your website should work as hard as <em className="text-accent not-italic">you do</em>.
+          </h2>
+          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-mute">
+            Tell me about your project, or book a call and we&apos;ll look at your site together.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href="/#book" className="btn btn-primary">Book a free audit call</Link>
+            <a href="#message" className="btn btn-ghost">Send a message</a>
+          </div>
+          <ul className="mt-8 flex flex-wrap gap-2">
+            {topics.map((t) => (
+              <li key={t} className="chip">{t}</li>
+            ))}
+          </ul>
+        </div>
+        <img
+          src={asset("/images/momna-portrait.webp")}
+          alt={`${site.name}, ${site.role}`}
+          width={640}
+          height={640}
+          loading="lazy"
+          decoding="async"
+          className="mx-auto w-48 rounded-full border-4 border-accent object-cover sm:w-64 lg:w-full lg:max-w-xs"
+        />
       </Reveal>
 
       <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <Reveal>
-          <div className="glass rounded-3xl p-5 sm:p-8">
+          <div id="message" className="card p-5 sm:p-8">
             <h3 className="font-display text-2xl sm:text-3xl">Send a message</h3>
             <div className="mt-6">
               <ContactForm />

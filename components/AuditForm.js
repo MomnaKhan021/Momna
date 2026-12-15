@@ -18,6 +18,7 @@ export default function AuditForm() {
     setStatus("sending");
     const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
     const result = await submitForm({
+      type: "audit",
       subject: `Website audit request: ${fd.get("website")}`,
       fields: {
         name: fd.get("name"),

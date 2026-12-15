@@ -1,80 +1,78 @@
 import Link from "next/link";
-import { site } from "@/data/site";
-import HeroSceneLoader from "./HeroSceneLoader";
-import Sparkles from "./Sparkles";
-import HeroShowcase from "./HeroShowcase";
+import { site, asset } from "@/data/site";
+import { MediaFrame } from "./MediaFrame";
 
 export default function Hero() {
   return (
-    <section id="top" className="relative isolate overflow-hidden" aria-labelledby="hero-title">
-      {/* CSS fallback orb (visible until / unless WebGL renders) */}
-      <div aria-hidden className="absolute right-[-10%] top-1/2 -z-20 h-[46rem] w-[46rem] -translate-y-1/2 rounded-full bg-accent/10 blur-3xl" />
+    <section id="top" className="relative" aria-labelledby="hero-title">
+      <div className="wrap grid items-center gap-12 pb-12 pt-28 md:pt-36 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+        <div>
+          <p className="chip !border-accent/40 !text-accent">
+            <span aria-hidden className="mr-2 mt-0.5 inline-block h-2 w-2 rounded-full bg-accent" />
+            {site.role} at {site.company} · Open to freelance &amp; remote work
+          </p>
 
-      <Sparkles className="-z-10" />
+          <h1 id="hero-title" className="mt-6">
+            <span className="block text-base font-semibold text-accent sm:text-lg">Shopify, WordPress &amp; Next.js Developer</span>
+            <span className="font-display mt-3 block text-5xl leading-[1.02] tracking-tight sm:text-7xl lg:text-[5.5rem]">{site.name}.</span>
+          </h1>
 
-      {/* 3D scene */}
-      <div className="absolute inset-0 -z-10 opacity-40">
-        <HeroSceneLoader />
-      </div>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-b from-ink/30 via-transparent to-ink" />
+          <p className="font-display mt-6 text-2xl leading-snug text-bone sm:text-3xl">
+            Build faster. <span className="text-accent">Convert more.</span> Scale with confidence.
+          </p>
 
-      <div className="wrap grid min-h-[100svh] items-center gap-16 pb-24 pt-28 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
-        <div className="flex flex-col">
-        <p className="glass inline-flex w-fit items-center gap-2 rounded-full px-4 py-1.5 text-xs text-bone/90 sm:text-sm">
-          <span aria-hidden className="h-2 w-2 rounded-full bg-accent" />
-          Open to freelance projects &amp; remote roles
-        </p>
-        <p className="eyebrow mt-5">
-          {site.role} at {site.company}
-        </p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-mute">
+            I build high-performing <strong className="font-semibold text-bone">Shopify stores</strong>,{" "}
+            <strong className="font-semibold text-bone">WordPress websites</strong> and custom{" "}
+            <strong className="font-semibold text-bone">Next.js software</strong>, backed by technical SEO and conversion optimization, for
+            businesses worldwide.
+          </p>
 
-        <h1 id="hero-title" className="mt-6 tracking-tight">
-          <span className="block text-base font-semibold tracking-normal text-accent sm:text-lg md:text-xl">
-            Shopify, WordPress &amp; Next.js Developer
-          </span>
-          <span className="font-display mt-3 block text-[2.6rem] leading-[1.05] sm:text-6xl lg:text-[4.2rem] xl:text-[4.8rem]">
-            Turning Ideas Into <em className="accent-text not-italic">Powerful</em> Digital Experiences.
-          </span>
-        </h1>
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <Link href="/#book" className="btn btn-primary">
+              Book a free audit call
+            </Link>
+            <Link href="/#audit" className="btn btn-ghost">
+              Get your free website audit
+            </Link>
+          </div>
 
-        <p className="mt-8 max-w-xl text-lg leading-relaxed text-mute">
-          I&apos;m {site.name}, a {site.role} at {site.company}. I build high-performing <strong className="font-semibold text-bone">Shopify stores</strong>,{" "}
-          <strong className="font-semibold text-bone">WordPress websites</strong> and custom{" "}
-          <strong className="font-semibold text-bone">Next.js software</strong>, backed by technical SEO and conversion optimization, for
-          businesses worldwide.
-        </p>
-
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <Link href="/#audit" className="btn btn-primary">
-            Get a Free Website Audit
-          </Link>
-          <Link href="/#work" className="btn btn-ghost">
-            View My Work
-          </Link>
-          <Link href="/#contact" className="btn btn-ghost">
-            Let&apos;s Work Together
-          </Link>
+          <p className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-mute">
+            <a className="transition hover:text-accent" href={`mailto:${site.emails[0]}`}>{site.emails[0]}</a>
+            <a className="transition hover:text-accent" href={site.socials.linkedin} target="_blank" rel="noopener noreferrer me">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>
+            <a className="transition hover:text-accent" href={site.socials.upwork} target="_blank" rel="noopener noreferrer me">Upwork<span className="sr-only"> (opens in a new tab)</span></a>
+          </p>
         </div>
 
-        <p className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-mute">
-          <a className="transition hover:text-accent" href={`mailto:${site.emails[0]}`}>{site.emails[0]}</a>
-          <a className="transition hover:text-accent" href={site.socials.linkedin} target="_blank" rel="noopener noreferrer me">LinkedIn<span className="sr-only"> (opens in a new tab)</span></a>
-          <a className="transition hover:text-accent" href={site.socials.upwork} target="_blank" rel="noopener noreferrer me">Upwork<span className="sr-only"> (opens in a new tab)</span></a>
-        </p>
-
-        <ul className="mt-8 flex flex-wrap gap-2" aria-label="Specialities">
-          {["Shopify & Shopify Plus", "WordPress", "Next.js & React", "SEO & CRO"].map((t) => (
-            <li key={t} className="glass rounded-full px-4 py-1.5 text-xs text-bone/90 sm:text-sm">
-              {t}
-            </li>
-          ))}
-        </ul>
+        {/* Headshot + stats */}
+        <div className="mx-auto w-full max-w-sm lg:max-w-none">
+          <div className="card overflow-hidden p-3">
+            <MediaFrame
+              src="/images/momna-workspace.webp"
+              srcSet="/images/momna-workspace-480.webp 480w, /images/momna-workspace.webp 900w, /images/momna-workspace-1200.webp 1200w"
+              alt="Momna Waryam Khan working at her laptop"
+              width={900}
+              height={1196}
+              maxHeight="34rem"
+              priority
+            />
+            <div className="px-3 pb-2 pt-4">
+              <p className="font-display text-xl">{site.name}</p>
+              <p className="text-sm text-mute">
+                {site.role} · {site.company}
+              </p>
+            </div>
+          </div>
+          <dl className="mt-4 grid grid-cols-3 gap-3">
+            {site.stats.map((s) => (
+              <div key={s.label} className="card flex flex-col-reverse p-4 text-center">
+                <dt className="mt-1 text-xs leading-tight text-mute">{s.label}</dt>
+                <dd className="font-display text-3xl text-accent sm:text-4xl">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-
-        <HeroShowcase />
       </div>
-
-      
     </section>
   );
 }

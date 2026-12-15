@@ -7,7 +7,7 @@ export default function Services() {
     <section id="services" className="wrap section-y" aria-labelledby="services-title">
       <SectionHeading
         id="services-title"
-        eyebrow="05 · Capabilities"
+        eyebrow="Services"
         title="Complete digital solutions, under one roof."
         text="From a simple business website to a full eCommerce platform or custom software."
       />

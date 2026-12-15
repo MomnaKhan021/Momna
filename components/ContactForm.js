@@ -23,6 +23,7 @@ export default function ContactForm() {
 
     setStatus("sending");
     const result = await submitForm({
+      type: "contact",
       subject: `${data.topic}: enquiry from ${data.name}`,
       fields: { name: data.name, email: data.email, topic: data.topic, message: data.message },
     });
