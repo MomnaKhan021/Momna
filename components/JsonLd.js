@@ -22,7 +22,8 @@ export default function JsonLd() {
         url: `${site.url}/`,
         jobTitle: site.role,
         worksFor: { "@type": "Organization", name: site.company },
-        image: `${site.url}/images/momna-portrait.webp`,
+        image: `${site.url}/images/momna-hero.webp`,
+        award: "Convertt award, 2026",
         description: site.seo.description,
         hasCredential: [
           {
