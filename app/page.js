@@ -19,6 +19,8 @@ const stores = projects
   .map((p) => {
     const file = `/images/stores/${p.slug}.jpg`;
     const captured = existsSync(path.join(process.cwd(), "public", file));
+    const thumb = `/images/stores/thumbs/${p.slug}.webp`;
+    const hasThumb = existsSync(path.join(process.cwd(), "public", thumb));
     const logo = logos[p.slug];
     const hasLogo = logo && existsSync(path.join(process.cwd(), "public", logo.file));
     return {
@@ -28,6 +30,7 @@ const stores = projects
       platform: (p.platforms || ["Shopify"]).join(" · "),
       work: p.description,
       image: captured ? asset(file) : p.image,
+      thumb: hasThumb ? asset(thumb) : null,
       logo: hasLogo ? asset(logo.file) : null,
       logoBg: hasLogo ? logo.bg : null,
     };

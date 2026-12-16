@@ -2,6 +2,7 @@ import Contact from "@/components/Contact";
 import { services } from "@/data/services";
 import { asset, site } from "@/data/site";
 import CurvedShowcase from "./CurvedShowcase";
+import HeroWall from "./HeroWall";
 import HomeScript from "./HomeScript";
 import MwkMark from "@/components/brand/MwkMark";
 import "./home.css";
@@ -10,13 +11,13 @@ export default function HomePage({ stores }) {
   return (
     <div className="mwk">
 <header><div className="wrap">
-<a className="brand" href="#top" aria-label="Momna Waryam Khan, home"><MwkMark size={42} title="MWK" /><span>Momna Waryam Khan<small>Technical Lead</small></span></a>
-<nav id="menu" aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#experience">Experience</a><a href="#recognition">Awards</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+<a className="brand" href="#top" aria-label="Momna Waryam Khan, home"><MwkMark size={34} title="MWK" /><span>Momna Waryam Khan</span></a>
+<nav id="menu" aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#recognition">Awards</a><a href="#contact">Contact</a></nav>
 <a className="btn" href="#book" data-go="consult">Book a call</a>
 <button type="button" className="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
 </div></header>
 
-<section className="hero dark" id="top"><div className="hglow" aria-hidden="true"></div><div className="wrap">
+<section className="hero dark" id="top"><div className="hglow" aria-hidden="true"></div><HeroWall stores={stores} /><div className="wrap">
 <div className="htext">
 <span className="pill"><MwkMark size={22} title="" />Technical Lead at <b>Convertt</b></span>
 <h1><span className="name">Momna Waryam <em>Khan</em></span><span className="role">Technical Lead &amp; Senior Shopify Developer</span></h1>

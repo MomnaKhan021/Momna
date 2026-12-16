@@ -139,7 +139,7 @@ label.f{display:block;font-weight:700;font-size:14px;margin-bottom:12px}.in{disp
 .mwk .trust{list-style:none;display:flex;flex-wrap:wrap;gap:10px 28px;margin:28px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.1)}
 .mwk .trust li{font-size:13px;color:#bdb9b0}.mwk .trust b{display:block;font:700 20px/1.2 var(--d);color:#f4f4f2}
 .mwk .stage{min-height:620px;align-self:stretch}
-.mwk .stage .ph{object-fit:cover;object-position:50% 0;-webkit-mask-image:radial-gradient(ellipse 64% 72% at 50% 46%,#000 52%,rgba(0,0,0,.6) 66%,transparent 84%);mask-image:radial-gradient(ellipse 64% 72% at 50% 46%,#000 52%,rgba(0,0,0,.6) 66%,transparent 84%)}
+.mwk .stage .ph{object-fit:cover;object-position:50% 0;-webkit-mask-image:radial-gradient(ellipse 50% 66% at 54% 52%,#000 46%,rgba(0,0,0,.55) 64%,transparent 86%);mask-image:radial-gradient(ellipse 50% 66% at 54% 52%,#000 46%,rgba(0,0,0,.55) 64%,transparent 86%)}
 .mwk .ring{position:absolute;left:50%;top:46%;width:min(520px,92%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:1px solid rgba(217,189,143,.28);box-shadow:0 0 120px rgba(217,189,143,.18) inset;z-index:0}
 .mwk .glass{position:absolute;z-index:2;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(23,24,26,.62);border:1px solid rgba(217,189,143,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#d8d4cb;font-size:12px;line-height:1.35;text-decoration:none;box-shadow:0 14px 34px rgba(0,0,0,.35)}
 .mwk .glass b{display:block;font:700 19px/1.15 var(--d);color:#f4f4f2}
@@ -157,3 +157,24 @@ label.f{display:block;font-weight:700;font-size:14px;margin-bottom:12px}.in{disp
 .mwk .recog .cred{background:#fff}
 @media(max-width:960px){.mwk .hero .wrap{grid-template-columns:minmax(0,1fr);padding-top:48px}.mwk .htext{padding-bottom:0}.mwk .stage{min-height:560px}.mwk .recog,.mwk .award{grid-template-columns:minmax(0,1fr)}.mwk .award img{max-height:520px;object-position:50% 20%}}
 @media(max-width:700px){.mwk .hero .wrap{padding-top:36px}.mwk .stage{display:block;min-height:0;padding-bottom:0}.mwk .stage .ph{position:static;width:100%;height:auto;max-height:none;aspect-ratio:900/1026}.mwk .glass{position:absolute}.mwk .g3,.mwk .g2{display:none}.mwk .gid{top:auto;bottom:16px;right:8px}.mwk .g1{top:12px;left:8px}.mwk .stage{position:relative}.mwk .ring{display:none}.mwk .trust{gap:12px 20px}}
+
+/* moving wall of store pages behind the banner */
+.mwk .wall{position:absolute;z-index:-1;top:0;bottom:0;right:-6%;width:62%;overflow:hidden;pointer-events:none;-webkit-mask-image:radial-gradient(75% 70% at 60% 50%,#000 30%,transparent 85%);mask-image:radial-gradient(75% 70% at 60% 50%,#000 30%,transparent 85%);opacity:.5}
+.mwk .wall-in{position:absolute;inset:-30% -10%;display:grid;grid-template-columns:repeat(3,1fr);gap:18px;transform:perspective(1400px) rotateX(18deg) rotateZ(-10deg)}
+.mwk .wall-col{display:flex;flex-direction:column;gap:18px;animation:mwk-wall 70s linear infinite;will-change:transform}
+.mwk .wall-col.down{animation-direction:reverse;animation-duration:85s}
+.mwk .wall-tile{border-radius:12px;overflow:hidden;background:#222;border:1px solid rgba(217,189,143,.18);box-shadow:0 18px 40px rgba(0,0,0,.45);flex:none}
+.mwk .wall-tile img{display:block;width:100%;height:auto;aspect-ratio:440/317;object-fit:cover;object-position:top;filter:saturate(.85)}
+@keyframes mwk-wall{to{transform:translateY(-50%)}}
+@media(max-width:960px){.mwk .wall{width:100%;right:0;opacity:.32}}
+
+/* concise dark header */
+.mwk header{background:rgba(18,18,20,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid rgba(217,189,143,.14)}
+.mwk header .wrap{padding-top:8px;padding-bottom:8px;gap:14px}
+.mwk .brand{gap:10px}.mwk .brand span{font:700 19px/1 var(--d);color:#f4f4f2}
+.mwk nav{gap:4px}.mwk nav a{color:#d8d4cb;font-size:14px;padding:8px 14px;border-radius:999px}
+.mwk nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.mwk header .btn{min-height:40px;padding:6px 18px;font-size:14px;border-radius:999px}
+.mwk .burger{background:transparent;border-color:rgba(255,255,255,.2)}.mwk .burger span{background:#f4f4f2}
+@media(max-width:960px){.mwk nav{background:#17181a;border-bottom:1px solid rgba(217,189,143,.14)}.mwk nav a{border-radius:0;border-bottom-color:rgba(255,255,255,.08)}}
+@media(max-width:700px){.mwk .wall{opacity:.14}}
