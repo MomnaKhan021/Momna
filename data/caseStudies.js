@@ -55,7 +55,7 @@ export const caseStudies = [
     contribution: ["Product page redesign", "Tabby installment integration"],
     technologies: ["Shopify", "Tabby"],
     implementation: "",
-    url: "",
+    url: "https://www.byedit.com/",
   },
   {
     slug: "ethnc",
@@ -68,7 +68,7 @@ export const caseStudies = [
     contribution: ["Figma-to-Shopify collection page implementation"],
     technologies: ["Shopify", "Figma"],
     implementation: "",
-    url: "",
+    url: "https://pk.ethnc.com/",
   },
   {
     slug: "image1993",
@@ -81,7 +81,7 @@ export const caseStudies = [
     contribution: ["Custom implementation using the Dawn 12.0.0 theme"],
     technologies: ["Shopify", "Dawn 12.0.0"],
     implementation: "",
-    url: "",
+    url: "https://pk.image1993.com/",
   },
   {
     slug: "buylarine",

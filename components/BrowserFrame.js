@@ -9,7 +9,7 @@ export default function BrowserFrame({ url = "", label = "", children, className
     }
   }
   return (
-    <div className={`overflow-hidden rounded-2xl border border-line bg-panel shadow-[0_30px_80px_-40px_rgba(45,212,191,0.35)] ${className}`}>
+    <div className={`overflow-hidden rounded-2xl border border-line bg-panel shadow-[0_30px_80px_-40px_rgba(140,100,48,0.35)] ${className}`}>
       <div className="flex items-center gap-3 border-b border-line bg-raise px-4 py-2.5">
         <span aria-hidden className="flex gap-1.5">
           <i className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />

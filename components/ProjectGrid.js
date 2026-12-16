@@ -50,7 +50,7 @@ export default function ProjectGrid({ projects }) {
       ) : (
         <motion.div layout className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
-            {visible.map((p) => (
+            {visible.map((p, i) => (
               <motion.div
                 layout
                 key={p.slug}
@@ -59,7 +59,7 @@ export default function ProjectGrid({ projects }) {
                 exit={{ opacity: 0, scale: 0.97 }}
                 transition={{ duration: reduce ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
               >
-                <ProjectCard project={p} />
+                <ProjectCard project={p} index={i} />
               </motion.div>
             ))}
           </AnimatePresence>

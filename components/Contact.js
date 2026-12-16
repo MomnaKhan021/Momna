@@ -55,7 +55,7 @@ export default function Contact() {
             </div>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Link href="/#book" className="btn btn-primary">Book a consultation</Link>
-              <Link href="/#audit" className="btn btn-ghost">Free audit</Link>
+              <Link href="/#book" className="btn btn-ghost">Free audit</Link>
             </div>
             <div className="flex flex-col gap-3 border-t border-line pt-6 sm:flex-row">
               <a className="chip" href={`mailto:${site.emails[0]}?subject=${encodeURIComponent("Project enquiry")}&body=${encodeURIComponent("Hi Momna,\n\nI'd like to discuss a project.\n\nWebsite / store:\nPlatform:\nWhat I need:\nTimeline:\n")}`}>

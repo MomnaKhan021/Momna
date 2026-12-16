@@ -40,15 +40,15 @@ export const projects = [
     description: "Custom popup, multiple product selection and subscription functionality.",
     caseStudy: true,
   }),
-  shopify("BYEDIT", "", {
+  shopify("BYEDIT", "https://www.byedit.com/", {
     description: "Product page redesign with Tabby installment integration.",
     caseStudy: true,
   }),
-  shopify("ETHNC", "", {
+  shopify("ETHNC", "https://pk.ethnc.com/", {
     description: "Figma-to-Shopify collection page implementation.",
     caseStudy: true,
   }),
-  shopify("Image1993", "", {
+  shopify("Image1993", "https://pk.image1993.com/", {
     description: "Custom implementation using the Dawn 12.0.0 theme.",
     caseStudy: true,
   }),
@@ -61,11 +61,11 @@ export const projects = [
   {
     name: "JoodLife",
     slug: "joodlife",
-    url: "",
+    url: "https://joodlife.com/",
     platforms: ["Shopify", "Custom"],
     tags: ["eCommerce"],
     description: "Worked on both custom development and Shopify, across different development approaches.",
-    image: "",
+    image: shot("https://joodlife.com/"),
     caseStudy: false,
   },
   {
@@ -92,27 +92,27 @@ export const projects = [
   shopify("My Olivea", "https://www.myolivea.com/"),
   shopify("Get Pure Filth", "https://www.getpurefilth.com/"),
 
-  // Names ready, links to be added later
+  // Remaining stores (those without a URL get one when it is available)
   shopify("BioLight Product"),
   shopify("SmileWhite UK", "https://www.smilewhite.co.uk/"),
-  shopify("Eman Labs"),
+  shopify("Eman Labs", "https://emanlabs.com/"),
   shopify("Rhokea"),
-  shopify("Alunia Jewellery"),
-  shopify("Jade Supplements"),
+  shopify("Alunia Jewellery", "https://www.aluniajewelry.com/"),
+  shopify("Jade Supplements", "https://jadesupplements.com/"),
   shopify("Yemat"),
-  shopify("RemoBrush"),
+  shopify("RemoBrush", "https://remobrush.com/products/remobrush-portable-water-flosser-cordless-ipx7-waterproof-3-modes-usb-c-olive-leaf"),
   shopify("Greenhouse Girsthc"),
   shopify("Trueliene"),
-  shopify("Metaboale"),
+  shopify("Metaboale", "https://metabolae.com/"),
   shopify("TryPeptiques"),
-  shopify("Iris Health"),
+  shopify("Iris Health", "https://www.iris-health.com/"),
   shopify("Resilia"),
   shopify("TryVello"),
-  shopify("Bata"),
-  shopify("Thead & Motifs"),
-  shopify("US Clothing"),
-  shopify("Mumu Bath"),
-  shopify("True Hair Growth"),
+  shopify("Bata", "https://www.bata.com.pk/"),
+  shopify("Thead & Motifs", "https://www.threadsandmotifs.com/"),
+  shopify("US Clothing", "https://www.usclothing.co.uk/"),
+  shopify("Mumu Bath", "https://www.mumubath.com/"),
+  shopify("True Hair Growth", "https://www.truhairgrowthcenter.com/"),
 ];
 
 export const filters = [

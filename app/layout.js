@@ -1,12 +1,13 @@
-import { Fraunces, Manrope } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
 import JsonLd from "@/components/JsonLd";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import MobileCta from "@/components/MobileCta";
+import OutsideHome from "@/components/OutsideHome";
 
-const display = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap" });
+const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600", "700"], style: ["normal", "italic"], variable: "--font-fraunces", display: "swap" });
 const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
 
 const title = site.seo.title;
@@ -55,8 +56,8 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#070b14",
-  colorScheme: "dark",
+  themeColor: "#f1f1ef",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -64,17 +65,23 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${sans.variable}`}>
-      <body className="grain pb-20 md:pb-0">
+      <body>
         <noscript>
           <style>{`[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
         </noscript>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <Header />
+        <OutsideHome>
+          <Header />
+        </OutsideHome>
         <main id="main">{children}</main>
-        <Footer />
-        <MobileCta />
+        <OutsideHome>
+          <div className="pb-20 md:pb-0">
+            <Footer />
+          </div>
+          <MobileCta />
+        </OutsideHome>
         <JsonLd />
       </body>
     </html>

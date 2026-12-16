@@ -1,26 +1,14 @@
 import Link from "next/link";
-import ProjectVisual from "./ProjectVisual";
-import BrowserFrame from "./BrowserFrame";
+import ProjectMockup from "./ProjectMockup";
 import TiltCard from "./TiltCard";
 
-export default function ProjectCard({ project }) {
-  const platform = project.platforms.join(" + ");
+export default function ProjectCard({ project, index = 0 }) {
   return (
     <TiltCard className="h-full" max={4}>
       <article className="card flex h-full flex-col p-4">
-        <BrowserFrame url={project.url} label={project.name}>
-          <ProjectVisual name={project.name} platform={platform} image={project.image} bare />
-        </BrowserFrame>
+        <ProjectMockup project={project} index={index} />
 
-        <div className="flex flex-1 flex-col px-2 pb-2 pt-5">
-          <div className="flex flex-wrap gap-2">
-            {[...project.platforms, ...project.tags].map((t) => (
-              <span key={t} className="rounded-full border border-line px-2.5 py-0.5 text-xs text-mute">
-                {t}
-              </span>
-            ))}
-          </div>
-
+        <div className="flex flex-1 flex-col px-2 pb-2 pt-1">
           <h3 className="font-display mt-4 text-2xl">{project.name}</h3>
           <p className="mt-2 flex-1 text-sm leading-relaxed text-mute">{project.description}</p>
 

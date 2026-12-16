@@ -1,0 +1,17 @@
+.mwk .curve{margin:4px 0 28px}
+.mwk .curve-track{--w:min(360px,76vw);display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;perspective:1400px;padding:24px calc(50% - var(--w) / 2) 76px;scrollbar-width:none;position:relative}
+.mwk .curve-track::-webkit-scrollbar{display:none}
+.mwk .curve-slide{flex:0 0 var(--w);min-width:0;scroll-snap-align:center;transform-style:preserve-3d}
+.mwk .curve-card{position:relative;display:block;background:#17181a;color:#f4f4f2;border-radius:18px;overflow:hidden;text-decoration:none;box-shadow:0 24px 50px rgba(0,0,0,.22);transition:transform .15s linear}
+.mwk .curve-bar{display:flex;align-items:center;gap:6px;padding:11px 14px;font-size:12px}
+.mwk .curve-bar i{width:9px;height:9px;border-radius:50%;background:#f4f4f2;opacity:.35}
+.mwk .curve-bar span{margin-left:8px;opacity:.75}
+.mwk .curve-shot{display:grid;place-items:center;position:relative;aspect-ratio:4/5;background:#2b2824;overflow:hidden}
+.mwk .curve-shot b{font:700 30px var(--d);color:var(--gold);text-align:center;padding:16px}
+.mwk .curve-shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;transition:object-position 2s ease}
+.mwk .curve-card.is-active .curve-shot img,.mwk .curve-card:hover .curve-shot img{object-position:bottom;transition:object-position 14s linear 1s}
+.mwk .curve-name{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:14px 16px;font:700 22px var(--d)}
+.mwk .curve-name span{font:700 13px var(--font-manrope,system-ui),sans-serif;color:var(--gold)}
+.mwk .curve-nav{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:-40px;font-weight:700}
+.mwk .curve-nav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:18px;cursor:pointer}
+.mwk .curve-nav button:disabled{opacity:.35;cursor:default}

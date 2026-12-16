@@ -1,36 +1,23 @@
-import Hero from "@/components/Hero";
-import { ShotMarquee, NameMarquee } from "@/components/Marquees";
-import Profile from "@/components/Profile";
-import VideoIntro from "@/components/VideoIntro";
-import Pillars from "@/components/Pillars";
-import Services from "@/components/Services";
-import SelectedWork from "@/components/SelectedWork";
-import Audit from "@/components/Audit";
-import CaseStudies from "@/components/CaseStudies";
-import Journey from "@/components/Journey";
-import Leadership from "@/components/Leadership";
-import Skills from "@/components/Skills";
-import Faq from "@/components/Faq";
-import Contact from "@/components/Contact";
+import { existsSync } from "node:fs";
+import path from "node:path";
+import HomePage from "@/components/home/HomePage";
+import { projects } from "@/data/projects";
+import { asset } from "@/data/site";
+
+/* A full-page capture in public/images/stores wins; otherwise the live screenshot is used. */
+const stores = projects
+  .filter((p) => p.url)
+  .map((p) => {
+    const file = `/images/stores/${p.slug}.jpg`;
+    const captured = existsSync(path.join(process.cwd(), "public", file));
+    return {
+      name: p.name,
+      url: p.url,
+      host: new URL(p.url).hostname.replace(/^www\./, ""),
+      image: captured ? asset(file) : p.image,
+    };
+  });
 
 export default function Home() {
-  return (
-    <>
-      <Hero />
-      <ShotMarquee />
-      <NameMarquee />
-      <Profile />
-      <VideoIntro />
-      <Pillars />
-      <Services />
-      <SelectedWork />
-      <Audit />
-      <CaseStudies />
-      <Journey />
-      <Leadership />
-      <Skills />
-      <Faq />
-      <Contact />
-    </>
-  );
+  return <HomePage stores={stores} />;
 }
