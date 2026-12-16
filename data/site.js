@@ -9,9 +9,9 @@ export const site = {
   basePath,
   // SEO: title <= 60 chars, description <= 160 chars
   seo: {
-    title: "Momna Waryam Khan | Shopify, WordPress & Next.js Developer",
+    title: "Momna Waryam Khan | Technical Lead & Shopify Developer",
     description:
-      "Technical Lead and freelance Shopify, WordPress & Next.js developer. 200+ Shopify stores built. Get a free website audit or book a consultation.",
+      "Momna Waryam Khan is a Technical Lead and senior Shopify, WordPress & Next.js developer with 200+ Shopify stores built. Book a free store audit.",
   },
   tagline: "Building Digital Experiences That Drive Business Growth.",
   description:

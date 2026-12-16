@@ -102,3 +102,27 @@ label.f{display:block;font-weight:700;font-size:14px;margin-bottom:12px}.in{disp
 .mwk .chips .chip,.mwk .chip.slot{justify-content:center}
 .mwk .btn.btn-ghost{background:transparent;color:var(--ink)}
 .mwk .hero h1{font-size:clamp(40px,5.2vw,76px);line-height:1}
+
+/* brand, hero name, leadership, credentials */
+.mwk .brand{display:flex;align-items:center;gap:12px}
+.mwk .brand span{display:flex;flex-direction:column;font:700 22px/1.05 var(--d)}
+.mwk .brand small{font:700 10px/1.4 var(--font-manrope,system-ui),sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#73562c}
+.mwk .hero h1{font-size:inherit;line-height:1;margin:10px 0 14px}
+.mwk .hero h1 .name{display:block;font:700 clamp(50px,7.4vw,112px)/.92 var(--d);color:#f4f4f2;letter-spacing:-.01em}
+.mwk .hero h1 .role{display:block;margin-top:14px;font:700 clamp(15px,1.5vw,19px)/1.35 var(--font-manrope,system-ui),sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.mwk .tagline{font:italic 600 clamp(26px,2.9vw,40px)/1.1 var(--d);color:#f4f4f2;margin:0 0 14px;max-width:620px}
+.mwk #leadership{background:var(--ink);color:#f4f4f2}
+.mwk #leadership .label{color:var(--gold)}
+.mwk #leadership p{color:#cfccc5}
+.mwk .lead-steps{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.mwk .lead-steps li{border:1px solid rgba(217,189,143,.28);border-radius:16px;padding:20px;background:rgba(255,255,255,.03)}
+.mwk .lead-steps b{display:block;font:700 34px/1 var(--d);color:var(--gold);margin-bottom:10px}
+.mwk .lead-steps p{margin:0;font-size:14px}
+.mwk .creds{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:14px;margin-top:24px}
+.mwk .cred{border:1px solid var(--line);border-left:3px solid var(--cta);border-radius:14px;padding:18px 20px;background:var(--bg)}
+.mwk .cred p{color:var(--muted);margin:0 0 8px;font-size:14px}
+.mwk .cred a{font-weight:800;font-size:14px}
+.mwk .fmark{display:block;margin:0 auto 14px}
+.mwk .frole{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+@media(max-width:1000px){.mwk .lead-steps{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.mwk .brand span{font-size:18px}.mwk .brand small{display:none}.mwk .lead-steps{grid-template-columns:1fr}}

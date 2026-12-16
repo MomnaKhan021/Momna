@@ -20,6 +20,11 @@ export const metadata = {
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
   keywords: [
+    "Momna Waryam Khan",
+    "Technical Lead",
+    "senior Shopify developer",
+    "Shopify developer Pakistan",
+    "Shopify Plus Technical Lead",
     "Shopify developer",
     "hire Shopify developer",
     "Shopify expert freelancer",

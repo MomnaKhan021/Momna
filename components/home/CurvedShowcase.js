@@ -3,10 +3,15 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./curve.css";
 
-/** Store pages on a curve. The centred page scrolls itself from top to bottom. */
+/**
+ * Store pages on a curve. Each card shows the brand logo centred above the page.
+ * The centred page scrolls itself from top to bottom; "View full page" opens the whole capture.
+ */
 export default function CurvedShowcase({ stores }) {
   const track = useRef(null);
+  const dialog = useRef(null);
   const [active, setActive] = useState(0);
+  const [open, setOpen] = useState(null);
 
   const bend = useCallback(() => {
     const el = track.current;
@@ -49,31 +54,48 @@ export default function CurvedShowcase({ stores }) {
     return () => window.removeEventListener("resize", bend);
   }, [bend, show, stores.length]);
 
+  useEffect(() => {
+    const d = dialog.current;
+    if (!d) return;
+    if (open !== null && !d.open) d.showModal();
+    if (open === null && d.open) d.close();
+  }, [open]);
+
   const onKeyDown = (e) => {
     if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
     e.preventDefault();
     show(active + (e.key === "ArrowRight" ? 1 : -1));
   };
 
+  const current = open !== null ? stores[open] : null;
+
   return (
     <div className="curve" role="region" aria-roledescription="carousel" aria-label="Live stores">
       <div className="curve-track" ref={track} onScroll={bend} onKeyDown={onKeyDown}>
         {stores.map((s, i) => (
-          <div className="curve-slide" key={s.url}>
-            <a className={`curve-card${i === active ? " is-active" : ""}`} href={s.url} target="_blank" rel="noopener noreferrer" onFocus={() => show(i)}>
-              <span className="curve-bar">
+          <div className="curve-slide" key={s.url} onFocus={() => show(i)}>
+            <article className={`curve-card${i === active ? " is-active" : ""}`}>
+              <span className="curve-bar" aria-hidden="true">
                 <i /><i /><i />
                 <span>{s.host}</span>
               </span>
-              <span className="curve-shot">
-                <b>{s.name}</b>
-                <img src={s.image} alt={`${s.name} store page`} onError={(e) => (e.currentTarget.style.display = "none")} />
+              <span className="curve-logo" style={s.logoBg ? { background: s.logoBg } : undefined}>
+                {s.logo ? <img src={s.logo} alt={`${s.name} logo`} loading="lazy" /> : <b>{s.name}</b>}
               </span>
-              <span className="curve-name">
-                {s.name}
-                <span>Visit store →</span>
-              </span>
-            </a>
+              <button type="button" className="curve-shot" onClick={() => setOpen(i)} aria-label={`View the full ${s.name} page`}>
+                <img src={s.image} alt="" loading={Math.abs(i - 2) < 3 ? "eager" : "lazy"} onError={(e) => (e.currentTarget.style.display = "none")} />
+                <span className="curve-zoom">View full page</span>
+              </button>
+              <div className="curve-name">
+                <div>
+                  <h3>{s.name}</h3>
+                  <small>{s.platform}</small>
+                </div>
+                <a href={s.url} target="_blank" rel="noopener noreferrer">
+                  Visit store ↗<span className="sr-only"> {s.name} (opens in a new tab)</span>
+                </a>
+              </div>
+            </article>
           </div>
         ))}
       </div>
@@ -82,6 +104,25 @@ export default function CurvedShowcase({ stores }) {
         <span aria-live="polite">{active + 1} / {stores.length}</span>
         <button type="button" onClick={() => show(active + 1)} disabled={active === stores.length - 1} aria-label="Next store">→</button>
       </div>
+
+      <dialog className="curve-full" ref={dialog} onClose={() => setOpen(null)} onClick={(e) => e.target === e.currentTarget && setOpen(null)} aria-label={current ? `${current.name} full page` : "Full page"}>
+        {current && (
+          <div className="curve-full-in">
+            <div className="curve-full-head">
+              {current.logo ? (
+                <span className="curve-full-logo" style={{ background: current.logoBg }}><img src={current.logo} alt={`${current.name} logo`} /></span>
+              ) : (
+                <b>{current.name}</b>
+              )}
+              <a className="btn" href={current.url} target="_blank" rel="noopener noreferrer">Visit {current.host} ↗</a>
+              <button type="button" className="curve-close" onClick={() => setOpen(null)} aria-label="Close">✕</button>
+            </div>
+            <div className="curve-full-body">
+              <img src={current.image} alt={`Full ${current.name} home page`} />
+            </div>
+          </div>
+        )}
+      </dialog>
     </div>
   );
 }

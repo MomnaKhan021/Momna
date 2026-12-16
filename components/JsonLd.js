@@ -22,7 +22,17 @@ export default function JsonLd() {
         url: `${site.url}/`,
         jobTitle: site.role,
         worksFor: { "@type": "Organization", name: site.company },
-        image: `${site.url}/og.png`,
+        image: `${site.url}/images/momna-portrait.webp`,
+        description: site.seo.description,
+        hasCredential: [
+          {
+            "@type": "EducationalOccupationalCredential",
+            name: "AI Fundamentals",
+            credentialCategory: "certificate",
+            recognizedBy: { "@type": "Organization", name: "Google" },
+            url: "https://coursera.org/verify/L1M4UB0F0W0G",
+          },
+        ],
         email: `mailto:${site.emails[0]}`,
         ...(site.phone ? { telephone: site.phone } : {}),
         sameAs: Object.values(site.socials),
