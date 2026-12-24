@@ -64,7 +64,7 @@ export default function Home() {
               srcSet={`${asset("/images/momna-cutout-480.webp")} 480w, ${asset("/images/momna-cutout.webp")} 820w`}
               sizes="(max-width: 960px) 88vw, 500px"
               width="820"
-              height="1047"
+              height="943"
               alt="Momna Waryam Khan, Technical Lead and senior Shopify developer"
               fetchPriority="high"
             />

@@ -44,7 +44,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="photo" style={{ maxWidth: 460, justifySelf: "center" }}>
-            <img src={asset("/images/momna-smile.webp")} width="700" height="902" alt="Momna Waryam Khan, Technical Lead" />
+            <img src={asset("/images/momna-at-work.webp")} width="800" height="810" alt="Momna Waryam Khan, Technical Lead, at work" />
           </div>
         </div>
       </section>
@@ -120,9 +120,6 @@ export default function AboutPage() {
                 <h3>AI Fundamentals</h3>
                 <p>Google, on Coursera.</p>
                 <a className="textlink" href="https://coursera.org/verify/L1M4UB0F0W0G" target="_blank" rel="noopener">Verify certificate ↗</a>
-              </div>
-              <div className="photo reveal">
-                <img src={asset("/images/momna-event.webp")} width="700" height="969" loading="lazy" alt="Momna Waryam Khan at the Convertt award event" style={{ aspectRatio: "4/3", objectPosition: "50% 15%" }} />
               </div>
             </div>
           </div>
