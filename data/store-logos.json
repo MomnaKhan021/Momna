@@ -70,5 +70,9 @@
   "true-hair-growth": {
     "file": "/images/stores/logos/true-hair-growth.png",
     "bg": "rgb(255, 255, 255)"
+  },
+  "eman-labs": {
+    "file": "/images/stores/logos/eman-labs.png",
+    "bg": "rgba(0, 0, 0, 0.25)"
   }
 }
