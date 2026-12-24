@@ -4,10 +4,10 @@ import { services } from "@/data/services";
 import { allProjects, showcaseProjects } from "@/lib/stores";
 import HeroWall from "@/components/site/HeroWall";
 import CurvedShowcase from "@/components/site/CurvedShowcase";
-import ProjectCard from "@/components/site/ProjectCard";
 import Faq from "@/components/site/Faq";
 import CtaBand from "@/components/site/CtaBand";
 import Reviews from "@/components/site/Reviews";
+import Vsl from "@/components/site/Vsl";
 import BookingWizard from "@/components/site/BookingWizard";
 
 export const metadata = { alternates: { canonical: `${site.url}/` } };
@@ -25,7 +25,6 @@ export default function Home() {
   const all = allProjects();
   const stores = showcaseProjects();
   const logos = all.filter((p) => p.logo);
-  const featured = ["eye-of-love", "byedit", "ethnc", "image1993", "nebuluxury", "joodlife"].map((s) => all.find((p) => p.slug === s)).filter(Boolean);
 
   return (
     <>
@@ -90,6 +89,8 @@ export default function Home() {
         </div>
       </section>
 
+      <Vsl />
+
       {/* ===== Numbers ===== */}
       <section className="section tight">
         <div className="wrap">
@@ -144,18 +145,46 @@ export default function Home() {
         <CurvedShowcase stores={stores} />
       </section>
 
-      {/* ===== Case studies ===== */}
-      <section className="section paper" aria-labelledby="cs-title">
+      {/* ===== Why me ===== */}
+      <section className="section paper" aria-labelledby="why-title">
         <div className="wrap">
           <div className="head reveal">
             <div>
-              <span className="eyebrow">Selected projects</span>
-              <h2 id="cs-title">What I built, <span className="s">store by store.</span></h2>
-              <p>Custom features, Figma to Shopify builds and redesigns, with the details of what I did on each.</p>
+              <span className="eyebrow">Why work with me</span>
+              <h2 id="why-title">A senior developer and a technical lead <span className="s">in one hire.</span></h2>
+              <p>You get the person who writes the code and the person who makes sure it ships: planned, reviewed and delivered on time.</p>
             </div>
           </div>
-          <div className="grid g3">
-            {featured.map((p) => <ProjectCard key={p.slug} p={p} />)}
+          <div className="why">
+            <div className="card reveal">
+              <h3>I lead the build</h3>
+              <p>As Technical Lead at Convertt I turn requirements into a clear plan, guide the developers and keep clients updated.</p>
+              <ul className="checks">
+                <li>Project management and delivery dates that hold</li>
+                <li>Team coordination and task planning</li>
+                <li>Code review and QA before every release</li>
+                <li>Clear, regular client communication</li>
+              </ul>
+            </div>
+            <div className="card reveal">
+              <h3>I write the code</h3>
+              <p>Hands-on across the stack your store or website runs on, so nothing is lost between design and launch.</p>
+              <div className="chips">
+                {["Shopify Liquid", "Shopify Plus", "Metafields", "WordPress", "Elementor", "Next.js", "React", "Node.js", "Tailwind CSS", "Payload CMS", "API integrations", "Figma to code", "Technical SEO", "Core Web Vitals", "A/B testing", "Git"].map((t) => <span key={t} className="chip">{t}</span>)}
+              </div>
+            </div>
+            <div className="card reveal">
+              <h3>Built up step by step</h3>
+              <p>Years of shipping real projects, from hand-coded pages to leading a development team.</p>
+              <ul className="timeline">
+                <li><span><b>HTML, CSS &amp; JavaScript</b> · the foundations</span></li>
+                <li><span><b>WordPress</b> · 50+ business websites</span></li>
+                <li><span><b>Shopify</b> · 200+ stores and Shopify Plus</span></li>
+                <li><span><b>Next.js</b> · custom builds and portals</span></li>
+                <li><span><b>Technical Lead, Convertt</b> · award 2026</span></li>
+              </ul>
+              <Link className="textlink" href="/about/" style={{ display: "inline-block", marginTop: 16 }}>My full story →</Link>
+            </div>
           </div>
         </div>
       </section>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { quote, rating, videos } from "@/data/reviews";
+import { quote, rating } from "@/data/reviews";
 
 export default function Reviews() {
   return (
@@ -29,16 +29,7 @@ export default function Reviews() {
             </figcaption>
           </figure>
         </div>
-        <div className="vids">
-          {videos.map((v) => (
-            <a key={v.name} className="card vid reveal" href="https://convertt.co/#client-voices" target="_blank" rel="noopener">
-              <span className="play" aria-hidden="true">▶</span>
-              <b>{v.name}</b>
-              <span>{v.role} · Video review on convertt.co ↗</span>
-            </a>
-          ))}
-        </div>
-        <p className="note">Reviews are published by Convertt on Clutch and convertt.co. <Link className="textlink" href="/work/">See the projects →</Link></p>
+        <p className="note">Reviews are published by Convertt on Clutch. <Link className="textlink" href="/work/">See the projects →</Link></p>
       </div>
     </section>
   );
