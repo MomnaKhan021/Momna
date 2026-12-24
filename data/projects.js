@@ -115,10 +115,51 @@ export const projects = [
   shopify("True Hair Growth", "https://www.truhairgrowthcenter.com/"),
 ];
 
+// Industry, and the Convertt case study for projects delivered with the Convertt team.
+const extra = {
+  nebuluxury: { industry: "Luxury eCommerce" },
+  byedit: { industry: "Watches and accessories" },
+  ethnc: { industry: "Fashion" },
+  image1993: { industry: "Fashion" },
+  buylarine: { industry: "eCommerce" },
+  joodlife: { industry: "Telehealth", convertt: "jood" },
+  edgebaston: { industry: "Education", convertt: "edgbaston-college" },
+  fitfuel: { industry: "Sports nutrition" },
+  "maju-superfoods": { industry: "Herbal supplements" },
+  "playr-youth": { industry: "Youth sports nutrition" },
+  "eye-of-love": { industry: "Fragrance", convertt: "eye-of-love" },
+  "my-olivea": { industry: "Health and wellness" },
+  "get-pure-filth": { industry: "Functional drinks" },
+  "biolight-product": { industry: "eCommerce" },
+  "smilewhite-uk": { industry: "Dental clinic", convertt: "smilewhite" },
+  "eman-labs": { industry: "Supplements", convertt: "eman-labs" },
+  rhokea: { industry: "eCommerce" },
+  "alunia-jewellery": { industry: "Jewellery" },
+  "jade-supplements": { industry: "Supplements", convertt: "jade-supplements" },
+  yemat: { industry: "eCommerce" },
+  remobrush: { industry: "Oral care", convertt: "remobrush" },
+  "greenhouse-girsthc": { industry: "eCommerce" },
+  trueliene: { industry: "eCommerce" },
+  metaboale: { industry: "Supplements", convertt: "metabolae" },
+  trypeptiques: { industry: "Skincare", convertt: "try-peptiques" },
+  "iris-health": { industry: "Healthcare", convertt: "iris-health", platforms: ["Website"], tags: [], description: "Website for a healthcare revenue cycle management company." },
+  resilia: { industry: "Health and wellness", convertt: "resilia" },
+  tryvello: { industry: "eCommerce" },
+  bata: { industry: "Footwear retail" },
+  "thead-and-motifs": { industry: "Fashion" },
+  "us-clothing": { industry: "Apparel and gifts" },
+  "mumu-bath": { industry: "Bath and body" },
+  "true-hair-growth": { industry: "Hair care" },
+};
+for (const p of projects) Object.assign(p, extra[p.slug] || {});
+
+export const projectBySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
+export const industries = [...new Set(projects.map((p) => p.industry).filter((i) => i && i !== "eCommerce"))].sort();
+
 export const filters = [
   { id: "all", label: "All Projects", match: () => true },
   { id: "shopify", label: "Shopify", match: (p) => p.platforms.includes("Shopify") },
-  { id: "wordpress", label: "WordPress", match: (p) => p.platforms.includes("WordPress") },
+  { id: "case", label: "Case studies", match: (p) => p.caseStudy },
   { id: "custom", label: "Custom Development", match: (p) => p.platforms.includes("Custom") },
-  { id: "ecommerce", label: "eCommerce", match: (p) => p.tags.includes("eCommerce") },
+  { id: "live", label: "Live sites", match: (p) => !!p.url },
 ];

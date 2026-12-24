@@ -22,7 +22,7 @@ export default function JsonLd() {
         url: `${site.url}/`,
         jobTitle: site.role,
         worksFor: { "@type": "Organization", name: site.company },
-        image: `${site.url}/images/momna-hero.webp`,
+        image: `${site.url}/images/momna-cutout.webp`,
         award: "Convertt award, 2026",
         description: site.seo.description,
         hasCredential: [
@@ -63,7 +63,7 @@ export default function JsonLd() {
           name: "Services",
           itemListElement: services.map((s) => ({
             "@type": "Offer",
-            itemOffered: { "@type": "Service", name: s.title, description: s.summary },
+            itemOffered: { "@type": "Service", name: s.title, description: s.short, url: `${site.url}/services/${s.slug}/` },
           })),
         },
       },

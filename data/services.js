@@ -1,8 +1,27 @@
+/**
+ * Services. Each one gets its own page at /services/<slug>/.
+ * Copy is written to sell the outcome, but only claims what Momna actually does. No invented results.
+ */
 export const services = [
   {
+    slug: "shopify-development",
     id: "shopify",
     title: "Shopify Development",
-    summary: "Custom stores built to sell, from theme architecture to integrations.",
+    short: "Custom Shopify and Shopify Plus stores built to sell from day one.",
+    headline: "Anyone can launch a store. I build the one that sells.",
+    intro:
+      "Templates get you online. They don't get you sales. I plan the store around your offer and your buyer first, then build custom Shopify themes, sections and integrations that load fast and make buying easy.",
+    bestFit: "Brands launching a flagship Shopify store, moving to Shopify Plus, or outgrowing a template theme.",
+    cta: "Build my store",
+    deliverables: [
+      "Custom Shopify theme development in Liquid",
+      "Shopify Plus builds and checkout improvements",
+      "Custom sections, templates and metafields so your team edits without a developer",
+      "Product pages built to convert: offer, proof, bundles and upsells",
+      "Subscriptions, bundles and custom product selection",
+      "Third-party app and custom API integrations",
+      "Speed and Core Web Vitals work on theme code and apps",
+    ],
     items: [
       "Custom Shopify theme development",
       "Shopify Liquid development",
@@ -14,11 +33,37 @@ export const services = [
       "Subscription and bundle functionality",
       "Performance optimization",
     ],
+    process: [
+      ["Plan the offer", "Who buys, why they hesitate and what the store must prove before they pay."],
+      ["Design the pages", "Home, collection and product pages laid out around that buyer, from your Figma or mine."],
+      ["Build it right", "Clean, editable Liquid code, tested on real phones and every key browser."],
+      ["Launch and improve", "Tracking, speed checks and a launch QA list, then improvements from real data."],
+    ],
+    platforms: ["Shopify"],
+    faqs: [
+      ["Do you work with Shopify Plus?", "Yes. I build and maintain Shopify Plus stores, including checkout changes and custom integrations."],
+      ["Can you work from my Figma design?", "Yes. Figma to Shopify is a large part of my work, as on the ETHNC collection page."],
+      ["Can you fix my existing store instead of rebuilding it?", "Usually, yes. Most stores only need a few pages and flows rebuilt, not a full redesign. A free audit shows which."],
+    ],
   },
   {
+    slug: "wordpress-development",
     id: "wordpress",
     title: "WordPress Development",
-    summary: "Flexible, maintainable WordPress websites that are easy to manage.",
+    short: "Fast, flexible WordPress websites your team can actually manage.",
+    headline: "A WordPress site that works as hard as your sales team.",
+    intro:
+      "Your website is often the first conversation a buyer has with you. I build custom WordPress themes, plugins and Elementor sites that load quickly, rank well and are simple for your team to update.",
+    bestFit: "Service businesses, clinics, agencies and brands that need a site they can edit themselves.",
+    cta: "Build my website",
+    deliverables: [
+      "Custom WordPress websites and themes",
+      "Custom plugin development",
+      "Elementor builds with reusable templates",
+      "Responsive layouts that work on every screen",
+      "Lead forms connected to your inbox or CRM",
+      "Maintenance, updates and speed optimisation",
+    ],
     items: [
       "Custom WordPress websites",
       "WordPress theme development",
@@ -27,11 +72,37 @@ export const services = [
       "Responsive website development",
       "Website maintenance and optimization",
     ],
+    process: [
+      ["Map the journey", "What a visitor needs to see, in what order, before they get in touch."],
+      ["Design and build", "A custom theme or Elementor build with templates your team can reuse."],
+      ["Connect and test", "Forms, tracking and integrations wired in and tested end to end."],
+      ["Hand over", "A walkthrough so your team can update pages without breaking anything."],
+    ],
+    platforms: ["WordPress"],
+    faqs: [
+      ["Do you build with Elementor or custom code?", "Both. Elementor when your team needs to edit layouts, custom themes when speed and control matter most."],
+      ["Can you take over an existing WordPress site?", "Yes. I can audit it, fix what is slowing it down and maintain it."],
+      ["Will my site be fast?", "Speed is part of the build: optimised images, lean plugins and Core Web Vitals checks before launch."],
+    ],
   },
   {
-    id: "custom-websites",
+    slug: "custom-web-development",
+    id: "custom",
     title: "Custom Website Development",
-    summary: "Modern, fast websites and portals on Next.js and React.",
+    short: "Modern Next.js and React websites, portals and dashboards.",
+    headline: "When a template can't do it, I build it.",
+    intro:
+      "Some businesses need more than a theme: a fast marketing site, a customer portal, a dashboard. I build modern websites and web apps with Next.js and React, backed by APIs and a CMS your team can use.",
+    bestFit: "Businesses that need speed, custom features or an admin portal beyond what a theme allows.",
+    cta: "Plan my build",
+    deliverables: [
+      "Next.js and React websites",
+      "Custom frontend development from Figma",
+      "Backend development and API integrations",
+      "CMS integration, for example Payload CMS",
+      "Custom dashboards and admin portals",
+      "Hosting, deployment and performance setup",
+    ],
     items: [
       "Next.js website development",
       "React-based websites",
@@ -41,11 +112,36 @@ export const services = [
       "Custom dashboards and admin portals",
       "API integrations",
     ],
+    process: [
+      ["Scope", "Requirements turned into a clear technical plan, milestones and estimate."],
+      ["Architecture", "Stack, data and integrations chosen for speed today and growth later."],
+      ["Build and review", "Iterative releases you can click through, with code review and QA on each."],
+      ["Launch and support", "Deployment, monitoring and a roadmap for what comes next."],
+    ],
+    platforms: ["Custom"],
+    faqs: [
+      ["Which stack do you use?", "Mostly Next.js and React with Node.js APIs, and a CMS such as Payload where content needs editing."],
+      ["Can you connect our existing tools?", "Yes. API integrations with your store, CRM or internal systems are a core part of these builds."],
+      ["This site is built that way, isn't it?", "Yes. This portfolio is a Next.js site."],
+    ],
   },
   {
+    slug: "software-automation",
     id: "software",
-    title: "Software & Business Solutions",
-    summary: "Tools that remove manual work and give teams clarity.",
+    title: "Software & Business Automation",
+    short: "Web apps, admin portals and AI automation that remove manual work.",
+    headline: "Stop paying people to copy and paste.",
+    intro:
+      "Manual work quietly eats margin. I build web applications, admin portals and AI-powered automations that connect your tools, so orders, leads and reports move on their own.",
+    bestFit: "Teams buried in spreadsheets, repeated admin tasks or disconnected tools.",
+    cta: "Automate my workflow",
+    deliverables: [
+      "Custom software and web applications",
+      "Admin portals and business dashboards",
+      "Workflow automation between your tools",
+      "AI-powered automation for repeated tasks",
+      "Custom business solutions built around your process",
+    ],
     items: [
       "Custom software development",
       "Web applications",
@@ -55,11 +151,37 @@ export const services = [
       "AI-powered automation",
       "Custom business solutions",
     ],
+    process: [
+      ["Map the bottleneck", "Where time and money leak today, and what is worth automating first."],
+      ["Design the flow", "The simplest system that removes the manual steps."],
+      ["Build and connect", "The app or automation, wired into the tools you already use."],
+      ["Measure and tune", "Check the time saved and improve what still needs a person."],
+    ],
+    platforms: ["Custom"],
+    faqs: [
+      ["Do I need a big budget for automation?", "No. Most wins come from automating one or two repeated tasks first."],
+      ["Can you use AI in our workflow?", "Yes, where it saves real time, for example sorting leads or drafting replies, with a person checking the output."],
+      ["Who maintains it afterwards?", "I can, or I hand it over with documentation to your team."],
+    ],
   },
   {
+    slug: "seo-optimization",
     id: "seo",
     title: "SEO & Website Optimization",
-    summary: "Sites that are easy to find, quick to load and built to rank.",
+    short: "Technical SEO and speed work that help buyers find and stay on your site.",
+    headline: "Be found first. Load fast. Rank longer.",
+    intro:
+      "Traffic you don't pay for is the cheapest traffic you'll ever get. I fix the technical SEO, structure and speed issues that stop search engines and buyers from trusting your site.",
+    bestFit: "Stores and websites with slow pages, weak rankings or a redesign coming up.",
+    cta: "Fix my rankings",
+    deliverables: [
+      "Technical SEO audit and fixes",
+      "On-page SEO for key pages and collections",
+      "Website speed and Core Web Vitals optimisation",
+      "SEO-friendly site architecture and internal links",
+      "Structured data for rich results",
+      "Migration support so rankings are protected",
+    ],
     items: [
       "Technical SEO",
       "On-page SEO",
@@ -68,11 +190,37 @@ export const services = [
       "SEO-friendly website architecture",
       "Performance improvements",
     ],
+    process: [
+      ["Audit", "Crawl, speed and content checks that show what is holding rankings back."],
+      ["Prioritise", "Fixes ordered by impact, so the biggest wins ship first."],
+      ["Fix", "Code, structure and content changes made directly on your site."],
+      ["Track", "Rankings, speed and traffic monitored after each change."],
+    ],
+    platforms: ["Shopify", "WordPress", "Custom"],
+    faqs: [
+      ["How long does SEO take?", "Technical fixes can help within weeks; content and authority build over months."],
+      ["Do you write content?", "I focus on technical and on-page SEO, and can work with your writer on page structure."],
+      ["Will a redesign hurt my rankings?", "Not if redirects, structure and metadata are planned. I handle that as part of the build."],
+    ],
   },
   {
+    slug: "cro-ab-testing",
     id: "cro",
     title: "CRO & A/B Testing",
-    summary: "Turning more of your existing visitors into customers.",
+    short: "Turn more of the visitors you already pay for into customers.",
+    headline: "Stop buying traffic. Start converting it.",
+    intro:
+      "More ad spend won't fix a page that leaks buyers. I find where visitors drop off, rebuild the product pages, cart and checkout that lose them, and test the changes against real orders.",
+    bestFit: "Stores with steady traffic but disappointing orders, abandoned carts or a low order value.",
+    cta: "Find my leaks",
+    deliverables: [
+      "Conversion audit of your funnel",
+      "Landing page and product page optimisation",
+      "Cart and checkout experience improvements",
+      "Bundles, upsells and order value tests",
+      "A/B tests built, launched and read correctly",
+      "UX improvements for mobile shoppers",
+    ],
     items: [
       "Conversion rate optimization",
       "Landing page optimization",
@@ -81,5 +229,19 @@ export const services = [
       "A/B testing",
       "Checkout and cart experience improvements",
     ],
+    process: [
+      ["Find", "Data, recordings and page reviews that show exactly where buyers hesitate."],
+      ["Fix", "Offer, copy, design and code changed as one system, not in pieces."],
+      ["Test", "A/B tests against real orders, so opinions don't decide."],
+      ["Keep winners", "What lifts sales stays live; what doesn't gets cut fast."],
+    ],
+    platforms: ["Shopify"],
+    faqs: [
+      ["Do I need a lot of traffic for CRO?", "Not to start. With lower traffic I rebuild the leaking pages and measure before and after instead of split testing."],
+      ["What does the free audit include?", "A live 30 minute review of your store with a short list of what to fix first, yours to keep."],
+      ["Can you work alongside my ad agency?", "Yes. They bring the clicks; I make sure the store turns them into orders."],
+    ],
   },
 ];
+
+export const serviceBySlug = Object.fromEntries(services.map((s) => [s.slug, s]));

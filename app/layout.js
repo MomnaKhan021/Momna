@@ -1,14 +1,13 @@
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Plus_Jakarta_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
 import JsonLd from "@/components/JsonLd";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import MobileCta from "@/components/MobileCta";
-import OutsideHome from "@/components/OutsideHome";
+import Header from "@/components/site/Header";
+import Footer from "@/components/site/Footer";
+import Reveal from "@/components/site/Reveal";
 
-const display = Cormorant_Garamond({ subsets: ["latin"], weight: ["500", "600", "700"], style: ["normal", "italic"], variable: "--font-fraunces", display: "swap" });
-const sans = Manrope({ subsets: ["latin"], variable: "--font-manrope", display: "swap" });
+const sans = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-sans", display: "swap" });
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
 
 const title = site.seo.title;
 
@@ -61,7 +60,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#f1f1ef",
+  themeColor: "#f8f6f1",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -69,24 +68,14 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>
-        <noscript>
-          <style>{`[style*="opacity: 0"]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <OutsideHome>
-          <Header />
-        </OutsideHome>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <a href="#main" className="skip">Skip to content</a>
+        <Header />
         <main id="main">{children}</main>
-        <OutsideHome>
-          <div className="pb-20 md:pb-0">
-            <Footer />
-          </div>
-          <MobileCta />
-        </OutsideHome>
+        <Footer />
+        <Reveal />
         <JsonLd />
       </body>
     </html>
