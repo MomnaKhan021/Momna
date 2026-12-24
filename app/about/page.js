@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { asset, site } from "@/data/site";
 import { skillGroups } from "@/data/skills";
 import CtaBand from "@/components/site/CtaBand";
@@ -32,7 +33,7 @@ export default function AboutPage() {
       <section className="page-head">
         <div className="wrap split">
           <div>
-            <ol className="crumbs"><li><Link href="/">Home</Link></li><li>About</li></ol>
+            <Breadcrumbs items={[["About", "/about/"]]} />
             <span className="eyebrow">About</span>
             <h1>Hi, I&apos;m Momna. <span className="s">I build stores that sell.</span></h1>
             <p className="lead">

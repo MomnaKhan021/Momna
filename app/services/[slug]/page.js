@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { notFound } from "next/navigation";
 import { services, serviceBySlug } from "@/data/services";
 import { site } from "@/data/site";
@@ -39,12 +40,17 @@ export default async function ServicePage({ params }) {
     provider: { "@type": "Person", name: site.name, url: `${site.url}/` },
     areaServed: "Worldwide",
   };
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: s.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  };
 
   return (
     <>
       <section className="page-head">
         <div className="wrap">
-          <ol className="crumbs"><li><Link href="/">Home</Link></li><li><Link href="/services/">Services</Link></li><li>{s.title}</li></ol>
+          <Breadcrumbs items={[["Services", "/services/"], [s.title, `/services/${s.slug}/`]]} />
           <span className="eyebrow">{s.title}</span>
           <h1>{s.headline}</h1>
           <p className="lead">{s.intro}</p>
@@ -113,7 +119,7 @@ export default async function ServicePage({ params }) {
       </section>
 
       <CtaBand cta={s.cta} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([schema, faqSchema]) }} />
     </>
   );
 }

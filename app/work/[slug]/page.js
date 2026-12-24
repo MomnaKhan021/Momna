@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { notFound } from "next/navigation";
 import { site } from "@/data/site";
 import { projects } from "@/data/projects";
@@ -41,7 +42,7 @@ export default async function ProjectPage({ params }) {
       <section className="page-head">
         <div className="wrap split">
           <div>
-            <ol className="crumbs"><li><Link href="/">Home</Link></li><li><Link href="/work/">Work</Link></li><li>{p.name}</li></ol>
+            <Breadcrumbs items={[["Work", "/work/"], [p.name, `/work/${p.slug}/`]]} />
             {p.logo && <span className="logo-plate" style={{ background: p.logoBg }}><img src={p.logo} alt={`${p.name} logo`} /></span>}
             <span className="eyebrow" style={{ display: "flex" }}>{cs ? "Case study" : "Project"} · {p.industry}</span>
             <h1>{p.name}</h1>
@@ -135,6 +136,22 @@ export default async function ProjectPage({ params }) {
       )}
 
       <CtaBand />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: `${p.name} ${p.platforms[0]} project`,
+            description: cs?.summary || p.summary,
+            url: `${site.url}/work/${p.slug}/`,
+            ...(p.thumb ? { image: `${site.url}${p.thumb.replace(site.basePath, "")}` } : {}),
+            creator: { "@type": "Person", name: site.name, url: `${site.url}/` },
+            about: p.industry,
+            ...(p.url ? { sameAs: p.url } : {}),
+          }),
+        }}
+      />
     </>
   );
 }

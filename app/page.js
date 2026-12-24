@@ -94,9 +94,9 @@ export default function Home() {
       <section className="section tight">
         <div className="wrap">
           <div className="stats reveal">
-            <div><b>200<em>+</em></b><span>Shopify and Shopify Plus stores built and improved</span></div>
-            <div><b>50<em>+</em></b><span>WordPress websites delivered</span></div>
-            <div><b>10<em>+</em></b><span>Custom Next.js builds, portals and automations</span></div>
+            <div><b><span data-count="200">200</span><em>+</em></b><span>Shopify and Shopify Plus stores built and improved</span></div>
+            <div><b><span data-count="50">50</span><em>+</em></b><span>WordPress websites delivered</span></div>
+            <div><b><span data-count="10">10</span><em>+</em></b><span>Custom Next.js builds, portals and automations</span></div>
             <div><b>2026</b><span>Award from Convertt for my work as Technical Lead</span></div>
           </div>
         </div>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { site } from "@/data/site";
 import BookingWizard from "@/components/site/BookingWizard";
 import MessageForm from "@/components/site/MessageForm";
@@ -15,7 +16,7 @@ export default function ContactPage() {
     <>
       <section className="page-head">
         <div className="wrap">
-          <ol className="crumbs"><li><Link href="/">Home</Link></li><li>Contact</li></ol>
+          <Breadcrumbs items={[["Contact", "/contact/"]]} />
           <span className="eyebrow">Contact</span>
           <h1>Let&apos;s make your website <span className="s">work as hard as you do.</span></h1>
           <p className="lead">Book a free 30 minute audit, ask about a project, or talk about a role. I reply within one working day.</p>

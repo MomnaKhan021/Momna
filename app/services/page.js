@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
 import CtaBand from "@/components/site/CtaBand";
@@ -14,7 +15,7 @@ export default function ServicesPage() {
     <>
       <section className="page-head">
         <div className="wrap">
-          <ol className="crumbs"><li><Link href="/">Home</Link></li><li>Services</li></ol>
+          <Breadcrumbs items={[["Services", "/services/"]]} />
           <span className="eyebrow">Services</span>
           <h1>Pretty sites don&apos;t pay the bills. <span className="s">Sites that sell do.</span></h1>
           <p className="lead">Six ways I help brands build, fix and grow online. Pick one focused project, or bring me in as the technical lead for your whole roadmap.</p>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { site } from "@/data/site";
 import { industries } from "@/data/projects";
 import { allProjects } from "@/lib/stores";
@@ -17,7 +18,7 @@ export default function WorkPage() {
     <>
       <section className="page-head">
         <div className="wrap">
-          <ol className="crumbs"><li><Link href="/">Home</Link></li><li>Work</li></ol>
+          <Breadcrumbs items={[["Work", "/work/"]]} />
           <span className="eyebrow">Work</span>
           <h1>Real stores. Real brands. <span className="s">Live and selling.</span></h1>
           <p className="lead">
