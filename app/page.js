@@ -7,6 +7,8 @@ import CurvedShowcase from "@/components/site/CurvedShowcase";
 import ProjectCard from "@/components/site/ProjectCard";
 import Faq from "@/components/site/Faq";
 import CtaBand from "@/components/site/CtaBand";
+import Reviews from "@/components/site/Reviews";
+import BookingWizard from "@/components/site/BookingWizard";
 
 export const metadata = { alternates: { canonical: `${site.url}/` } };
 
@@ -50,14 +52,12 @@ export default function Home() {
             </div>
             <p className="assure">Free 30 minute store audit. You keep the fixes, whether you hire me or not.</p>
             <ul className="trust">
-              <li><b>200+</b>Shopify stores built</li>
+              <li><b><span data-count="200">200</span>+</b>Shopify stores built</li>
               <li><b>Award 2026</b>Recognised by Convertt</li>
               <li><b>Certified</b>Google AI Fundamentals</li>
             </ul>
           </div>
           <div className="hero-visual">
-            <span className="halo" aria-hidden="true" />
-            <span className="ring" aria-hidden="true" />
             <img
               className="cutout"
               src={asset("/images/momna-cutout.webp")}
@@ -70,7 +70,7 @@ export default function Home() {
             />
             <div className="float id"><b>Momna Waryam Khan <i aria-hidden="true">✓</i></b>Technical Lead, Convertt</div>
             <Link className="float f1" href="/about/#awards"><span className="ic" aria-hidden="true">★</span><span><b>Award 2026</b>Convertt</span></Link>
-            <div className="float f2"><span className="ic" aria-hidden="true">◆</span><span><b>200+</b>Shopify stores</span></div>
+            <div className="float f2"><span className="ic" aria-hidden="true">◆</span><span><b><span data-count="200">200</span>+</b>Shopify stores</span></div>
             <div className="float f3"><span className="ic" aria-hidden="true">↗</span><span><b>CRO &amp; speed</b>Built in, not bolted on</span></div>
           </div>
         </div>
@@ -239,6 +239,26 @@ export default function Home() {
               <a className="textlink" href="https://coursera.org/verify/L1M4UB0F0W0G" target="_blank" rel="noopener">Verify certificate ↗</a>
             </div>
           </div>
+        </div>
+      </section>
+
+      <Reviews />
+
+      {/* ===== Booking ===== */}
+      <section className="section sand" id="book" aria-labelledby="book-title">
+        <div className="wrap split top">
+          <div className="reveal">
+            <span className="eyebrow">Free audit or consultation</span>
+            <h2 id="book-title">Tell me about your store, <span className="s">then pick a time.</span></h2>
+            <p className="lead" style={{ marginBottom: 22 }}>Four quick questions, your store details and a 30 minute slot. You leave the call with the first fixes worth making.</p>
+            <ul className="checks">
+              <li>A live review of your store, on screen</li>
+              <li>Speed, product pages, cart and checkout</li>
+              <li>A short, prioritised list of fixes, yours to keep</li>
+              <li>No obligation and no sales pitch</li>
+            </ul>
+          </div>
+          <BookingWizard />
         </div>
       </section>
 

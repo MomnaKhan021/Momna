@@ -19,15 +19,17 @@ export default function Reveal() {
       };
       requestAnimationFrame(tick);
     };
-    const show = (e) => {
-      e.classList.add("in");
-      e.querySelectorAll("[data-count]").forEach(count);
-    };
-    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return els.forEach(show);
+    const show = (e) => e.classList.add("in");
+    // Numbers count up the first time they come into view, wherever they are on the page.
+    const nums = [...document.querySelectorAll("[data-count]:not([data-done])")];
+    const nio = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (e.target.setAttribute("data-done", ""), count(e.target), nio.unobserve(e.target))), { threshold: 0.4 });
+    nums.forEach((n) => nio.observe(n));
+    if (!("IntersectionObserver" in window)) return els.forEach(show);
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) els.forEach(show);
     const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && (show(e.target), io.unobserve(e.target))), { rootMargin: "0px 0px -5% 0px", threshold: 0.01 });
     els.forEach((e) => (e.getBoundingClientRect().top < innerHeight ? show(e) : io.observe(e)));
     const safety = setTimeout(() => document.querySelectorAll(".reveal:not(.in)").forEach((e) => e.getBoundingClientRect().top < innerHeight * 1.5 && show(e)), 1500);
-    return () => (io.disconnect(), clearTimeout(safety));
+    return () => (io.disconnect(), nio.disconnect(), clearTimeout(safety));
   }, [path]);
   return null;
 }
