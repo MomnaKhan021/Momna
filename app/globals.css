@@ -517,3 +517,16 @@ textarea.input { min-height: 130px; resize: vertical; }
 .logo-chip { border: 0 !important; background: transparent !important; min-width: 0; padding: 8px 26px; height: 72px; }
 .logo-chip img { filter: none !important; opacity: 1 !important; max-height: 44px; max-width: 170px; border-radius: 6px; }
 .marquee { gap: 18px; align-items: center; }
+
+/* sticky column + why list */
+@media (min-width: 901px) { .sticky-col { position: sticky; top: 96px; align-self: start; } }
+.why-list { display: grid; gap: 14px; }
+.why-item { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 16px; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); }
+.why-item .n { font-size: 15px; font-weight: 800; color: var(--gold-d); padding-top: 3px; }
+.why-item h3 { font-size: 19px; margin: 0 0 6px; text-transform: none; }
+.why-item p { margin: 0; color: var(--muted); font-size: 15px; }
+.steps.compact { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 6px; }
+.steps.compact li { padding: 18px; }
+.steps.compact li::before { font-size: 26px; margin-bottom: 8px; }
+.steps.compact h3 { font-size: 17px; margin-bottom: 4px; }
+@media (max-width: 600px) { .steps.compact { grid-template-columns: 1fr; } }

@@ -45,16 +45,27 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="photo" style={{ maxWidth: 460, justifySelf: "center" }}>
-            <img src={asset("/images/momna-at-work.webp")} width="800" height="810" alt="Momna Waryam Khan, Technical Lead, at work" />
+            <img src={asset("/images/momna-portrait-navy.webp")} width="800" height="685" alt="Momna Waryam Khan, Technical Lead" />
           </div>
         </div>
       </section>
 
       <section className="section paper">
-        <div className="wrap split">
-          <div className="photo reveal">
-            <img src={asset("/images/momna-desk-focus.webp")} width="800" height="920" loading="lazy" alt="Momna Waryam Khan coding at her desk" />
-          </div>
+        <div className="wrap split top">
+          <aside className="profile reveal sticky-col" aria-label="Momna Waryam Khan profile">
+            <div className="in">
+              <h3>Momna Waryam Khan <i aria-hidden="true">✓</i></h3>
+              <p>Technical Lead and senior Shopify developer</p>
+              <dl>
+                <div><dt>Role</dt><dd>Technical Lead at Convertt</dd></div>
+                <div><dt>Known for</dt><dd>Shopify &amp; Shopify Plus, WordPress, Next.js, CRO</dd></div>
+                <div><dt>Work</dt><dd>200+ Shopify stores, 50+ WordPress sites, 10+ custom builds</dd></div>
+                <div><dt>Award</dt><dd>Convertt, 2026</dd></div>
+                <div><dt>Certificate</dt><dd>AI Fundamentals, Google</dd></div>
+                <div><dt>Based in</dt><dd>Pakistan, working with clients worldwide</dd></div>
+              </dl>
+            </div>
+          </aside>
           <div className="reveal">
             <span className="eyebrow">My story</span>
             <h2>From my first web page <span className="s">to Technical Lead.</span></h2>
