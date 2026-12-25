@@ -1,5 +1,6 @@
 import Link from "next/link";
 import LinkedInIcon from "@/components/brand/LinkedInIcon";
+import FooterCol from "./FooterCol";
 import MwkMark from "@/components/brand/MwkMark";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
@@ -26,16 +27,14 @@ export default function Footer() {
               <a href={`https://wa.me/${site.phone.replace(/\D/g, "")}`} target="_blank" rel="noopener" aria-label="WhatsApp">wa</a>
             </div>
           </div>
-          <div>
-            <h4>Services</h4>
+          <FooterCol title="Services">
             <ul>
               {services.map((s) => (
                 <li key={s.slug}><Link href={`/services/${s.slug}/`}>{s.title}</Link></li>
               ))}
             </ul>
-          </div>
-          <div>
-            <h4>Explore</h4>
+          </FooterCol>
+          <FooterCol title="Explore">
             <ul>
               <li><Link href="/work/">All projects</Link></li>
               <li><Link href="/work/eye-of-love/">Eye of Love case study</Link></li>
@@ -44,9 +43,8 @@ export default function Footer() {
               <li><Link href="/about/#awards">Awards and certificates</Link></li>
               <li><Link href="/contact/">Contact</Link></li>
             </ul>
-          </div>
-          <div>
-            <h4>Get in touch</h4>
+          </FooterCol>
+          <FooterCol title="Get in touch">
             <ul>
               {site.emails.map((e) => (
                 <li key={e}><a href={`mailto:${e}`}>{e}</a></li>
@@ -55,7 +53,7 @@ export default function Footer() {
               <li><Link href="/contact/#book">Book a 30 minute call</Link></li>
               <li style={{ color: "#8d93a8" }}>Pakistan · working with clients worldwide</li>
             </ul>
-          </div>
+          </FooterCol>
         </div>
         <div className="f-bottom">
           <span>© {year} Momna Waryam Khan. All rights reserved.</span>

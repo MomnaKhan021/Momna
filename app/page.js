@@ -58,12 +58,12 @@ export default function Home() {
               <Link className="btn ghost" href="/contact/">Let&apos;s Work Together</Link>
             </div>
             <p className="assure">Free 30 minute store audit. You keep the fixes, whether you hire me or not.</p>
-            <ul className="trust">
-              <li><b><span data-count="250">250</span>+</b>Shopify stores built</li>
-              <li><b><span data-count="50">50</span>+</b>WordPress websites</li>
-              <li><b><span data-count="10">10</span>+</b>Custom builds</li>
-              <li><b>Award <span data-count="2026">2026</span></b>Convertt</li>
-            </ul>
+            <Swiper className="trust" label="Highlights">
+              <div key="t0"><b><span data-count="250">250</span>+</b>Shopify stores built</div>
+              <div key="t1"><b><span data-count="50">50</span>+</b>WordPress websites</div>
+              <div key="t2"><b><span data-count="10">10</span>+</b>Custom builds</div>
+              <div key="t3"><b>Award <span data-count="2026">2026</span></b>Convertt</div>
+            </Swiper>
           </div>
           <div className="hero-visual">
             <img
