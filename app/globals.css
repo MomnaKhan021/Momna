@@ -512,3 +512,8 @@ textarea.input { min-height: 130px; resize: vertical; }
 .vsl { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
 .vsl video { width: 100%; height: auto; border-radius: 20px; box-shadow: var(--shadow-lg); background: #000; }
 @media (max-width: 900px) { .vsl { grid-template-columns: 1fr; } }
+
+/* logo strip: true colours, no borders */
+.logo-chip { border: 0 !important; background: transparent !important; min-width: 0; padding: 8px 26px; height: 72px; }
+.logo-chip img { filter: none !important; opacity: 1 !important; max-height: 44px; max-width: 170px; border-radius: 6px; }
+.marquee { gap: 18px; align-items: center; }

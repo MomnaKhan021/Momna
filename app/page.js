@@ -81,7 +81,7 @@ export default function Home() {
         <div className="m-mask">
           <div className="marquee">
             {[...logos, ...logos].map((p, i) => (
-              <span className="logo-chip" key={`${p.slug}-${i}`} style={{ background: p.logoBg }} aria-hidden={i >= logos.length || undefined}>
+              <span className="logo-chip" key={`${p.slug}-${i}`} aria-hidden={i >= logos.length || undefined}>
                 <img src={p.logo} alt={i < logos.length ? p.name : ""} loading="lazy" />
               </span>
             ))}
