@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LinkedInIcon from "@/components/brand/LinkedInIcon";
 import MwkMark from "@/components/brand/MwkMark";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
@@ -8,16 +9,7 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <div className="f-cta">
-          <p>
-            Bring your store. <span className="s">Keep the fixes.</span>
-          </p>
-          <div className="btns">
-            <Link className="btn gold" href="/contact/#book">Book my free audit <span className="ar">→</span></Link>
-            <a className="btn ghost" style={{ color: "#fff", borderColor: "rgba(255,255,255,.35)" }} href={`https://wa.me/${site.phone.replace(/\D/g, "")}`} target="_blank" rel="noopener">WhatsApp me</a>
-          </div>
-        </div>
-        <div className="f-top" style={{ paddingTop: 40 }}>
+        <div className="f-top">
           <div className="f-brand">
             <Link className="brand" href="/">
               <MwkMark width={84} tone="light" title="" />
@@ -28,7 +20,7 @@ export default function Footer() {
             </Link>
             <p>Shopify, WordPress and Next.js developer and Technical Lead. I build stores and websites that load fast, look premium and sell, and I lead the team that ships them.</p>
             <div className="socials">
-              <a href={site.socials.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
+              <a href={site.socials.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn"><LinkedInIcon size={18} /></a>
               <a href={site.socials.upwork} target="_blank" rel="noopener" aria-label="Upwork">up</a>
               <a href={site.socials.github} target="_blank" rel="noopener" aria-label="GitHub">gh</a>
               <a href={`https://wa.me/${site.phone.replace(/\D/g, "")}`} target="_blank" rel="noopener" aria-label="WhatsApp">wa</a>

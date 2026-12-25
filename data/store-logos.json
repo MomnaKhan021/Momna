@@ -1,6 +1,6 @@
 {
   "byedit": {
-    "file": "/images/stores/logos/byedit.png",
+    "file": "https://www.byedit.com/cdn/shop/files/Frame_1000004998.svg",
     "bg": "rgb(255, 255, 255)"
   },
   "image1993": {
@@ -24,8 +24,8 @@
     "bg": "rgb(255, 255, 255)"
   },
   "eye-of-love": {
-    "file": "/images/stores/logos/eye-of-love.png",
-    "bg": "rgb(247, 247, 247)"
+    "file": "https://www.eyeoflove.com/cdn/shop/files/eol_logo_ebaf12b7-154e-436c-b1e5-748118d965e0.png",
+    "bg": "rgb(255, 255, 255)"
   },
   "my-olivea": {
     "file": "/images/stores/logos/my-olivea.png",
@@ -56,8 +56,9 @@
     "bg": "rgb(255, 255, 255)"
   },
   "thead-and-motifs": {
-    "file": "/images/stores/logos/thead-and-motifs.png",
-    "bg": "rgb(255, 255, 255)"
+    "file": "https://www.threadsandmotifs.com/cdn/shop/files/logo_final_-_Edited.png",
+    "bg": "rgb(14, 59, 46)",
+    "invert": true
   },
   "us-clothing": {
     "file": "/images/stores/logos/us-clothing.png",
@@ -74,5 +75,13 @@
   "eman-labs": {
     "file": "/images/stores/logos/eman-labs.png",
     "bg": "rgba(0, 0, 0, 0.25)"
+  },
+  "get-pure-filth": {
+    "file": "https://www.getpurefilth.com/cdn/shop/files/Logo_black.png",
+    "bg": "rgb(255, 255, 255)"
+  },
+  "ethnc": {
+    "file": "/images/stores/logos/ethnc.svg",
+    "bg": "rgb(255, 255, 255)"
   }
 }

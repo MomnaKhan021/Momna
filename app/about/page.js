@@ -6,7 +6,7 @@ import CtaBand from "@/components/site/CtaBand";
 
 export const metadata = {
   title: "About Momna Waryam Khan, Technical Lead",
-  description: "Momna Waryam Khan is a Technical Lead at Convertt and senior Shopify, WordPress and Next.js developer with 200+ Shopify stores built and a 2026 Convertt award.",
+  description: "Momna Waryam Khan is a Technical Lead at Convertt and senior Shopify, WordPress and Next.js developer with 250+ Shopify stores built and a 2026 Convertt award.",
   alternates: { canonical: `${site.url}/about/` },
 };
 
@@ -37,7 +37,7 @@ export default function AboutPage() {
             <span className="eyebrow">About</span>
             <h1>Hi, I&apos;m Momna. <span className="s">I build stores that sell.</span></h1>
             <p className="lead">
-              I&apos;m a Technical Lead at Convertt and a senior Shopify, WordPress and Next.js developer. I&apos;ve built and improved 200+ Shopify stores, and today I lead the developers who build them, from the first requirement to the day it goes live.
+              I&apos;m a Technical Lead at Convertt and a senior Shopify, WordPress and Next.js developer. I&apos;ve built and improved 250+ Shopify stores, and today I lead the developers who build them, from the first requirement to the day it goes live.
             </p>
             <div className="btns" style={{ marginTop: 26 }}>
               <Link className="btn" href="/contact/#book">Work with me <span className="ar">→</span></Link>
@@ -59,7 +59,7 @@ export default function AboutPage() {
               <dl>
                 <div><dt>Role</dt><dd>Technical Lead at Convertt</dd></div>
                 <div><dt>Known for</dt><dd>Shopify &amp; Shopify Plus, WordPress, Next.js, CRO</dd></div>
-                <div><dt>Work</dt><dd>200+ Shopify stores, 50+ WordPress sites, 10+ custom builds</dd></div>
+                <div><dt>Work</dt><dd>250+ Shopify stores, 50+ WordPress sites, 10+ custom builds</dd></div>
                 <div><dt>Award</dt><dd>Convertt, 2026</dd></div>
                 <div><dt>Certificate</dt><dd>AI Fundamentals, Google</dd></div>
                 <div><dt>Based in</dt><dd>Pakistan, working with clients worldwide</dd></div>
@@ -70,7 +70,7 @@ export default function AboutPage() {
             <span className="eyebrow">My story</span>
             <h2>From my first web page <span className="s">to Technical Lead.</span></h2>
             <p>I started with HTML and CSS because I wanted to understand how websites really work. JavaScript came next, then WordPress sites for business clients, then Shopify, where I found the work I love most: building stores that people actually buy from.</p>
-            <p>Over the years that grew into 200+ Shopify and Shopify Plus stores, 50+ WordPress websites and a growing list of custom Next.js builds, admin portals and automations.</p>
+            <p>Over the years that grew into 250+ Shopify and Shopify Plus stores, 50+ WordPress websites and a growing list of custom Next.js builds, admin portals and automations.</p>
             <p>At Convertt I lead development: I plan the technical approach, guide the team, review code and stay close to clients, while still writing code myself. In 2026 Convertt recognised that work with an award.</p>
           </div>
         </div>

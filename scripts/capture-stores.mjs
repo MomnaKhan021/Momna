@@ -71,7 +71,8 @@ for (const store of stores) {
       return null;
     });
     const el = logo.asElement();
-    if (el) {
+    const pinned = logos[store.slug]?.file.startsWith("http") || logos[store.slug]?.file.endsWith(".svg");
+    if (el && !pinned) {
       const bg = await el.evaluate((node) => {
         for (let n = node; n && n.nodeType === 1; n = n.parentElement) {
           const c = getComputedStyle(n).backgroundColor;

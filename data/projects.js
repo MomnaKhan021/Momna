@@ -103,16 +103,16 @@ export const projects = [
   shopify("RemoBrush", "https://remobrush.com/products/remobrush-portable-water-flosser-cordless-ipx7-waterproof-3-modes-usb-c-olive-leaf"),
   shopify("Greenhouse Girsthc"),
   shopify("Trueliene"),
-  shopify("Metaboale", "https://metabolae.com/"),
+  shopify("Metabolae", "https://metabolae.com/", { slug: "metaboale" }),
   shopify("TryPeptiques"),
   shopify("Iris Health", "https://www.iris-health.com/"),
   shopify("Resilia"),
   shopify("TryVello"),
   shopify("Bata", "https://www.bata.com.pk/"),
-  shopify("Thead & Motifs", "https://www.threadsandmotifs.com/"),
-  shopify("US Clothing", "https://www.usclothing.co.uk/"),
+  shopify("Threads & Motifs", "https://www.threadsandmotifs.com/", { slug: "thead-and-motifs" }),
+  shopify("U&S Clothing", "https://www.usclothing.co.uk/", { slug: "us-clothing" }),
   shopify("Mumu Bath", "https://www.mumubath.com/"),
-  shopify("True Hair Growth", "https://www.truhairgrowthcenter.com/"),
+  shopify("TruHairGrowth", "https://www.truhairgrowthcenter.com/", { slug: "true-hair-growth" }),
 ];
 
 // Industry, and the Convertt case study for projects delivered with the Convertt team.

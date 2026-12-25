@@ -9,11 +9,14 @@ import CtaBand from "@/components/site/CtaBand";
 import Recommendations from "@/components/site/Recommendations";
 import Vsl from "@/components/site/Vsl";
 import BookingWizard from "@/components/site/BookingWizard";
+import Swiper from "@/components/site/Swiper";
+import ServiceExplorer from "@/components/site/ServiceExplorer";
+import LinkedInIcon from "@/components/brand/LinkedInIcon";
 
 export const metadata = { alternates: { canonical: `${site.url}/` } };
 
 const FAQS = [
-  ["Who is Momna Waryam Khan?", "Momna Waryam Khan is a Technical Lead at Convertt and a senior Shopify, WordPress and Next.js developer. She has built and improved 200+ Shopify stores and leads the developers who deliver them."],
+  ["Who is Momna Waryam Khan?", "Momna Waryam Khan is a Technical Lead at Convertt and a senior Shopify, WordPress and Next.js developer. She has built and improved 250+ Shopify stores and leads the developers who deliver them."],
   ["What does the free audit cover?", "A live 30 minute review of your store or website: speed, product pages, cart and checkout, and the first fixes worth making. You keep the list whether you hire me or not."],
   ["Can you improve my existing store instead of rebuilding it?", "Usually, yes. Most stores leak sales in a few pages and flows, not everywhere. The audit shows which ones."],
   ["How do I start?", "Book a free audit or send a message. I reply within one working day."],
@@ -22,7 +25,14 @@ const FAQS = [
 export default function Home() {
   const all = allProjects();
   const stores = showcaseProjects();
-  const logos = all.filter((p) => p.logo);
+  const logos = all.filter((p) => p.logo && p.slug !== "eman-labs"); // its site is "coming soon"
+  const industries = new Set(all.map((p) => p.industry)).size;
+  const STATS = [
+    [250, "Shopify stores built and improved"],
+    [50, "WordPress websites delivered"],
+    [all.length, "Brands in this portfolio"],
+    [industries, "Industries, from fashion to clinics"],
+  ];
 
   return (
     <>
@@ -49,7 +59,7 @@ export default function Home() {
             </div>
             <p className="assure">Free 30 minute store audit. You keep the fixes, whether you hire me or not.</p>
             <ul className="trust">
-              <li><b><span data-count="200">200</span>+</b>Shopify stores built</li>
+              <li><b><span data-count="250">250</span>+</b>Shopify stores built</li>
               <li><b><span data-count="50">50</span>+</b>WordPress websites</li>
               <li><b><span data-count="10">10</span>+</b>Custom builds</li>
               <li><b>Award <span data-count="2026">2026</span></b>Convertt</li>
@@ -68,7 +78,7 @@ export default function Home() {
             />
             <div className="float id"><b>Momna Waryam Khan <i aria-hidden="true">✓</i></b>Technical Lead, Convertt</div>
             <Link className="float f1" href="/about/#awards"><span className="ic" aria-hidden="true">★</span><span><b>Award 2026</b>Convertt</span></Link>
-            <div className="float f2"><span className="ic" aria-hidden="true">◆</span><span><b><span data-count="200">200</span>+</b>Shopify stores</span></div>
+            <div className="float f2"><span className="ic" aria-hidden="true">◆</span><span><b><span data-count="250">250</span>+</b>Shopify stores</span></div>
             <div className="float f3"><span className="ic" aria-hidden="true">↗</span><span><b>CRO &amp; speed</b>Built in, not bolted on</span></div>
           </div>
         </div>
@@ -81,7 +91,7 @@ export default function Home() {
           <div className="marquee">
             {[...logos, ...logos].map((p, i) => (
               <span className="logo-chip" key={`${p.slug}-${i}`} aria-hidden={i >= logos.length || undefined}>
-                <img src={p.logo} alt={i < logos.length ? p.name : ""} loading="lazy" />
+                <img src={p.logo} className={p.logoInvert ? "tile" : undefined} style={p.logoInvert ? { background: p.logoBg } : undefined} alt={i < logos.length ? p.name : ""} loading="lazy" />
               </span>
             ))}
           </div>
@@ -97,23 +107,11 @@ export default function Home() {
             <div>
               <span className="eyebrow">What I do</span>
               <h2 id="svc-title">Six ways I help you <span className="s">sell more.</span></h2>
-              <p>One focused project, or a technical lead for your whole roadmap. Every build starts with the buyer, not the template.</p>
+              <p>One focused project, or a technical lead for your whole roadmap.</p>
             </div>
             <Link className="textlink" href="/services/">Compare all services →</Link>
           </div>
-          <div className="grid g3">
-            {services.map((s, i) => (
-              <Link key={s.slug} className="card svc reveal" href={`/services/${s.slug}/`}>
-                <span className="num">0{i + 1}</span>
-                <h3>{s.title}</h3>
-                <p>{s.short}</p>
-                <ul>
-                  {s.deliverables.slice(0, 3).map((d) => <li key={d}>{d}</li>)}
-                </ul>
-                <span className="go">{s.cta} <span aria-hidden="true">→</span></span>
-              </Link>
-            ))}
-          </div>
+          <ServiceExplorer services={services} />
         </div>
       </section>
 
@@ -133,59 +131,55 @@ export default function Home() {
       </section>
 
       {/* ===== Numbers ===== */}
-      <section className="section tight">
+      <section className="section tight" aria-label="In numbers">
         <div className="wrap">
-          <div className="stats reveal">
-            <div><b><span data-count={all.length}>{all.length}</span></b><span>Brands in this portfolio, live and selling</span></div>
-            <div><b><span data-count={new Set(all.map((p) => p.industry)).size}>{new Set(all.map((p) => p.industry)).size}</span></b><span>Industries, from fashion to clinics</span></div>
-            <div><b><span data-count="6">6</span></b><span>Services, from Shopify builds to automation</span></div>
-            <div><b><span data-count="2022">2022</span></b><span>Building stores and websites since</span></div>
-          </div>
+          <Swiper className="growth" label="In numbers">
+            {STATS.map(([n, t]) => (
+              <div key={t} className="grow reveal">
+                <b><span data-count={n}>{n}</span><em>+</em></b>
+                <span>{t}</span>
+                <i aria-hidden="true" />
+              </div>
+            ))}
+          </Swiper>
         </div>
       </section>
 
-      {/* ===== Why book with me ===== */}
+      {/* ===== About + CRO ===== */}
       <section className="section paper" id="about" aria-labelledby="why-title">
-        <div className="wrap split top">
-          <div className="sticky-col">
-            <span className="eyebrow">Why book a consultation with me</span>
-            <h2 id="why-title">A senior developer and a technical lead <span className="s">in one call.</span></h2>
-            <p className="lead" style={{ marginBottom: 18 }}>
-              <strong style={{ color: "var(--ink)" }}>Momna Waryam Khan</strong> is a Technical Lead at Convertt and a senior Shopify, WordPress and Next.js developer. On the call you talk to the person who plans the build and writes the code, so the advice is practical and ready to act on.
-            </p>
-            <div className="btns" style={{ marginTop: 22 }}>
-              <Link className="btn" href="#book">Book my free consultation <span className="ar">→</span></Link>
-              <Link className="btn ghost" href="/about/">More about me</Link>
+        <div className="wrap">
+          <div className="about-top reveal">
+            <div>
+              <span className="eyebrow">CRO, from a senior developer</span>
+              <h2 id="why-title">I find the leak, <span className="s">then I code the fix.</span></h2>
+              <p className="lead">The person who audits your store is the person who builds the change, so nothing gets lost in handover.</p>
             </div>
-            <div className="profile" style={{ marginTop: 26, maxWidth: 420 }}>
-              <img src={asset("/images/momna-portrait-navy.webp")} width="800" height="685" loading="lazy" alt="Momna Waryam Khan, Technical Lead" style={{ aspectRatio: "16/11", objectPosition: "50% 20%" }} />
-              <div className="in">
-                <h3>Momna Waryam Khan <i aria-hidden="true">✓</i></h3>
-                <p>Technical Lead at Convertt · Award 2026 · Google AI Fundamentals</p>
+            <div className="me">
+              <img src={asset("/images/momna-portrait-navy.webp")} width="72" height="72" loading="lazy" alt="Momna Waryam Khan" />
+              <div>
+                <b>Momna Waryam Khan</b>
+                <span>Technical Lead at Convertt</span>
               </div>
+              <a className="in-btn" href={site.socials.linkedin} target="_blank" rel="noopener" aria-label="Momna on LinkedIn"><LinkedInIcon /></a>
             </div>
           </div>
-          <div className="why-list">
+          <Swiper className="cro" label="How I improve conversion">
             {[
-              ["You get a clear diagnosis, not a sales pitch", "I review your store live and show exactly where buyers drop off: speed, product pages, cart or checkout. You keep the list whether you hire me or not."],
-              ["You talk to the person who builds it", "200+ Shopify stores, 50+ WordPress sites and custom Next.js builds. Every recommendation comes from code I have shipped myself."],
-              ["Your project gets led, not just coded", "As Technical Lead I scope the work, plan milestones, guide developers and review every release, so launch dates hold."],
-              ["Fixes ordered by what makes money first", "You leave with priorities: the quick wins to ship this week and the bigger changes worth planning."],
-              ["Proven on real brands", "BYEDIT, Eye of Love, Bata, FitFuel, JADE, SmileWhite and more, across fashion, beauty, health and retail."],
+              ["Audit", "I walk your funnel live: speed, product page, cart and checkout, to see where buyers drop off."],
+              ["Prioritise", "Fixes are ordered by what is likely to make money first, with quick wins up top."],
+              ["Test", "Bigger changes run as A/B tests, so your visitors decide, not opinions."],
+              ["Ship", "Winners go into clean theme code, reviewed and checked on real phones."],
             ].map(([t, d], i) => (
-              <div key={t} className="why-item reveal">
-                <span className="n">0{i + 1}</span>
-                <div>
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </div>
+              <div key={t} className="cro-step reveal">
+                <span>0{i + 1}</span>
+                <h3>{t}</h3>
+                <p>{d}</p>
               </div>
             ))}
-            <ol className="steps compact reveal">
-              <li><h3>Book</h3><p>Pick a 30 minute slot below.</p></li>
-              <li><h3>Review</h3><p>We go through your store live.</p></li>
-              <li><h3>Plan</h3><p>You get the fixes, in order.</p></li>
-            </ol>
+          </Swiper>
+          <div className="btns about-btns">
+            <Link className="btn" href="#book">Book my free audit <span className="ar">→</span></Link>
+            <Link className="btn ghost" href="/about/">More about me</Link>
           </div>
         </div>
       </section>
@@ -193,33 +187,26 @@ export default function Home() {
       <Recommendations />
 
       {/* ===== Booking ===== */}
-      <section className="section sand" id="book" aria-labelledby="book-title">
-        <div className="wrap split top">
-          <div className="reveal">
-            <span className="eyebrow">Free audit or consultation</span>
+      <section className="section quiz" id="book" aria-labelledby="book-title">
+        <div className="wrap narrow">
+          <div className="quiz-head reveal">
             <h2 id="book-title">Tell me about your store, <span className="s">then pick a time.</span></h2>
-            <p className="lead" style={{ marginBottom: 22 }}>Four quick questions, your store details and a 30 minute slot. You leave the call with the first fixes worth making.</p>
-            <ul className="checks">
-              <li>A live review of your store, on screen</li>
-              <li>Speed, product pages, cart and checkout</li>
-              <li>A short, prioritised list of fixes, yours to keep</li>
-              <li>No obligation and no sales pitch</li>
-            </ul>
+            <p>Four quick questions, then choose a free 30 minute slot.</p>
           </div>
-          <BookingWizard />
+          <BookingWizard startType="Free store audit" />
         </div>
       </section>
 
       {/* ===== FAQ ===== */}
       <section className="section" id="faq" aria-labelledby="faq-title">
-        <div className="wrap center">
-          <div className="head reveal">
-            <div>
-              <span className="eyebrow">FAQ</span>
-              <h2 id="faq-title">Questions, <span className="s">answered.</span></h2>
-            </div>
+        <div className="wrap faq-split">
+          <div className="faq-side reveal">
+            <span className="eyebrow">FAQ</span>
+            <h2 id="faq-title">Frequently asked <span className="s">questions.</span></h2>
+            <p>Didn&apos;t find yours? Email me and I reply within one working day.</p>
+            <a className="mail" href={`mailto:${site.emails[1]}`}>{site.emails[1]}</a>
           </div>
-          <div style={{ textAlign: "left" }}><Faq items={FAQS} /></div>
+          <Faq items={FAQS} />
         </div>
       </section>
 

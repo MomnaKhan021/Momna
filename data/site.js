@@ -11,7 +11,7 @@ export const site = {
   seo: {
     title: "Momna Waryam Khan | Technical Lead & Shopify Developer",
     description:
-      "Momna Waryam Khan is a Technical Lead and senior Shopify, WordPress & Next.js developer with 200+ Shopify stores built. Book a free store audit.",
+      "Momna Waryam Khan is a Technical Lead and senior Shopify, WordPress & Next.js developer with 250+ Shopify stores built. Book a free store audit.",
   },
   tagline: "Building Digital Experiences That Drive Business Growth.",
   description:
@@ -53,7 +53,7 @@ export const site = {
   // width/height = the video's real size, so it is never cropped.
   video: { src: "", poster: "", title: "Introduction from Momna Waryam Khan", width: 1920, height: 1080 },
   stats: [
-    { value: "200+", label: "Shopify stores" },
+    { value: "250+", label: "Shopify stores" },
     { value: "50+", label: "WordPress websites" },
     { value: "10+", label: "Custom builds" },
   ],
