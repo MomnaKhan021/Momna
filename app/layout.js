@@ -1,4 +1,4 @@
-import { Plus_Jakarta_Sans, Instrument_Serif } from "next/font/google";
+import { Outfit, Poppins } from "next/font/google";
 import "./globals.css";
 import { site } from "@/data/site";
 import JsonLd from "@/components/JsonLd";
@@ -6,9 +6,10 @@ import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import Reveal from "@/components/site/Reveal";
 import StickyCta from "@/components/site/StickyCta";
+import Motion3D from "@/components/site/Motion3D";
 
-const sans = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-sans", display: "swap" });
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
+const sans = Poppins({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans", display: "swap" });
+const serif = Outfit({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-head", display: "swap" });
 
 const title = site.seo.title;
 
@@ -61,7 +62,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#f8f6f1",
+  themeColor: "#0E3B2E",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -77,6 +78,7 @@ export default function RootLayout({ children }) {
         <main id="main">{children}</main>
         <Footer />
         <StickyCta />
+        <Motion3D />
         <Reveal />
         <JsonLd />
       </body>

@@ -50,8 +50,9 @@ export default function Home() {
             <p className="assure">Free 30 minute store audit. You keep the fixes, whether you hire me or not.</p>
             <ul className="trust">
               <li><b><span data-count="200">200</span>+</b>Shopify stores built</li>
-              <li><b>Award 2026</b>Recognised by Convertt</li>
-              <li><b>Certified</b>Google AI Fundamentals</li>
+              <li><b><span data-count="50">50</span>+</b>WordPress websites</li>
+              <li><b><span data-count="10">10</span>+</b>Custom builds</li>
+              <li><b>Award <span data-count="2026">2026</span></b>Convertt</li>
             </ul>
           </div>
           <div className="hero-visual">
@@ -88,18 +89,6 @@ export default function Home() {
       </section>
 
       <Vsl />
-
-      {/* ===== Numbers ===== */}
-      <section className="section tight">
-        <div className="wrap">
-          <div className="stats reveal">
-            <div><b><span data-count="200">200</span><em>+</em></b><span>Shopify and Shopify Plus stores built and improved</span></div>
-            <div><b><span data-count="50">50</span><em>+</em></b><span>WordPress websites delivered</span></div>
-            <div><b><span data-count="10">10</span><em>+</em></b><span>Custom Next.js builds, portals and automations</span></div>
-            <div><b>2026</b><span>Award from Convertt for my work as Technical Lead</span></div>
-          </div>
-        </div>
-      </section>
 
       {/* ===== Services ===== */}
       <section className="section paper" id="services" aria-labelledby="svc-title">
@@ -141,6 +130,18 @@ export default function Home() {
           </div>
         </div>
         <CurvedShowcase stores={stores} />
+      </section>
+
+      {/* ===== Numbers ===== */}
+      <section className="section tight">
+        <div className="wrap">
+          <div className="stats reveal">
+            <div><b><span data-count={all.length}>{all.length}</span></b><span>Brands in this portfolio, live and selling</span></div>
+            <div><b><span data-count={new Set(all.map((p) => p.industry)).size}>{new Set(all.map((p) => p.industry)).size}</span></b><span>Industries, from fashion to clinics</span></div>
+            <div><b><span data-count="6">6</span></b><span>Services, from Shopify builds to automation</span></div>
+            <div><b><span data-count="2022">2022</span></b><span>Building stores and websites since</span></div>
+          </div>
+        </div>
       </section>
 
       {/* ===== Why book with me ===== */}

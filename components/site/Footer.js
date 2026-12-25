@@ -20,10 +20,10 @@ export default function Footer() {
         <div className="f-top" style={{ paddingTop: 40 }}>
           <div className="f-brand">
             <Link className="brand" href="/">
-              <MwkMark size={40} title="" />
+              <MwkMark width={84} tone="light" title="" />
               <span>
                 Momna Waryam Khan
-                <small>Technical Lead at Convertt</small>
+                <small>AI Agents &amp; Shopify Commerce</small>
               </span>
             </Link>
             <p>Shopify, WordPress and Next.js developer and Technical Lead. I build stores and websites that load fast, look premium and sell, and I lead the team that ships them.</p>

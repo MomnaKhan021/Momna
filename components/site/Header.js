@@ -34,10 +34,10 @@ export default function Header() {
     <header className={`site-header${scrolled ? " scrolled" : ""}`}>
       <div className="wrap">
         <Link className="brand" href="/" aria-label="Momna Waryam Khan, home">
-          <MwkMark size={38} title="" />
+          <MwkMark width={74} title="" />
           <span>
             Momna Waryam Khan
-            <small>Technical Lead · Shopify &amp; Web</small>
+            <small>AI Agents &amp; Shopify Commerce</small>
           </span>
         </Link>
         <button type="button" className="burger" aria-expanded={open} aria-controls="site-nav" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>

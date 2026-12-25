@@ -1,13 +1,16 @@
-/** MWK monogram: navy badge, white M and K, gold W. Letters are vector paths, so no font is needed. */
-const P = [["M", "translate(4.40 59) scale(0.03429)", "M66 0V-745H216L495 -375H425L696 -745H846V0H691V-574L753 -560L466 -190H446L169 -560L221 -574V0Z"], ["W", "translate(36.17 59) scale(0.03429)", "M206 0 11 -745H179L326 -121H281L436 -745H596L751 -121H706L853 -745H1021L826 0H646L490 -600H542L386 0Z"], ["K", "translate(72.05 59) scale(0.03429)", "M66 0V-745H221V-372L178 -387L476 -745H670L375 -389L384 -499L676 0H495L313 -315L221 -204V0Z"]];
+/** MWK monogram from the brand guidelines: M flips into W, the gold arm makes the K.
+ * tone "dark" = emerald letters (on white or off-white), "light" = white letters (on emerald). */
+const W = 195.0;
+const H = 61.32;
+const INK = ["M0.00 61.32L0.00 0.00L14.72 0.00L30.66 23.30L46.60 0.00L61.32 0.00L61.32 61.32L46.60 61.32L46.60 25.75L30.66 47.83L14.72 25.75L14.72 61.32L0.00 61.32", "M131.23 0.00L131.23 61.32L116.51 61.32L100.57 38.02L84.62 61.32L69.91 61.32L69.91 0.00L84.62 0.00L84.62 35.57L100.57 13.49L116.51 35.57L116.51 0.00L131.23 0.00", "M139.81 0.00H154.53V61.32H139.81Z"];
+const GOLD = "M152.08 30.66L175.38 0.00L195.00 0.00L171.70 30.66L195.00 61.32L175.38 61.32L152.08 30.66";
 
-export default function MwkMark({ size = 40, title = "MWK", className = "" }) {
+export default function MwkMark({ width = 72, tone = "dark", title = "MWK", className = "" }) {
+  const ink = tone === "light" ? "#ffffff" : "#0E3B2E";
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 100 100" role={title ? "img" : undefined} aria-label={title || undefined} aria-hidden={title ? undefined : true}>
-      <rect width="100" height="100" rx="24" fill="#172036" />
-      {P.map(([k, t, d]) => (
-        <path key={k} transform={t} d={d} fill={k === "W" ? "#C79A5A" : "#ffffff"} />
-      ))}
+    <svg className={className} width={width} height={(width * H) / W} viewBox={`0 0 ${W} ${H}`} role={title ? "img" : undefined} aria-label={title || undefined} aria-hidden={title ? undefined : true}>
+      {INK.map((d, i) => <path key={i} d={d} fill={ink} />)}
+      <path d={GOLD} fill="#C29A4B" />
     </svg>
   );
 }
